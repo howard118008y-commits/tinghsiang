@@ -145,6 +145,10 @@ body.menu-open .header{background:transparent}
 .hero .carousel__prev{left:4px}.hero .carousel__next{right:4px}
 .hero .carousel__prev svg,.hero .carousel__next svg{width:16px;height:32px}
 .hero .carousel__pause{left:calc(var(--gutter) - 8px);bottom:12px}
+.hero .carousel__sound{left:calc(var(--gutter) + 28px);bottom:12px;gap:6px;font-size:13px;letter-spacing:.1em} /* 背景音樂開關，在暫停鍵右邊 */
+.carousel__sound svg{width:16px;height:16px}
+.carousel__sound .ico-sound,.carousel__sound[aria-pressed="true"] .ico-muted{display:none}
+.carousel__sound[aria-pressed="true"] .ico-sound{display:inline}
 @media (min-width:768px){
   .hero__stage{--hm:100%;height:100vh;height:100svh;min-height:640px}
   .hero__slide video{height:100%}
@@ -163,6 +167,7 @@ body.menu-open .header{background:transparent}
   .hero .carousel__prev{left:clamp(12px,3vw,48px)}.hero .carousel__next{right:clamp(12px,3vw,48px)}
   .hero .carousel__prev svg,.hero .carousel__next svg{width:24px;height:48px}
   .hero .carousel__pause{left:clamp(12px,3vw,48px);bottom:36px}
+  .hero .carousel__sound{left:calc(clamp(12px,3vw,48px) + 36px);bottom:36px}
 }
 
 /* ---------- 相簿入口磚＋輪播磚（並排置中、緊接 hero） ---------- */

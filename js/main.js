@@ -21,7 +21,7 @@
       'nav.home': '首頁', 'nav.works': '作品', 'nav.industries': '服務對象', 'nav.collab': '合作邀約', 'nav.contact': '聯絡我們',
       'nav.label': '主選單', 'nav.toggle': '開關選單', 'nav.homeLabel': '翔鼎龍獅戰鼓團 首頁', 'lang.label': '切換語言',
       'nav.cta': '邀演洽詢', 'intro.sur': '翔鼎藝研坊',
-      'hero.sr': '翔鼎龍獅戰鼓團', 'hero.label': '首頁主視覺輪播', 'hero.prev': '上一張', 'hero.next': '下一張', 'hero.pause': '暫停輪播', 'hero.play': '繼續輪播',
+      'hero.sr': '翔鼎龍獅戰鼓團', 'hero.label': '首頁主視覺輪播', 'hero.prev': '上一張', 'hero.next': '下一張', 'hero.pause': '暫停輪播', 'hero.music': '音樂', 'hero.play': '繼續輪播',
       'slide.lion': '醒獅', 'slide.lion.t': '宮廟慶典、開幕剪綵的祥獅獻瑞',
       'slide.dragon': '巨龍', 'slide.dragon.t': '遶境與大型活動的巨龍陣',
       'hero.credit': '巨龍影像：<a href="https://www.youtube.com/watch?v=E7sEviPJxH8" target="_blank" rel="noopener">張ㄚ峻</a>（<a href="https://creativecommons.org/licenses/by/3.0/deed.zh_TW" target="_blank" rel="noopener">CC BY 3.0</a>），經剪輯調色',
@@ -71,7 +71,7 @@
       'nav.home': 'Home', 'nav.works': 'Works', 'nav.industries': 'Who We Serve', 'nav.collab': 'Work With Us', 'nav.contact': 'Contact',
       'nav.label': 'Main menu', 'nav.toggle': 'Toggle menu', 'nav.homeLabel': 'Ting Hsiang troupe home', 'lang.label': 'Change language',
       'nav.cta': 'Book Us', 'intro.sur': 'Ting Hsiang Art Studio',
-      'hero.sr': 'Ting Hsiang Lion, Dragon & Drum Troupe', 'hero.label': 'Featured performances', 'hero.prev': 'Previous slide', 'hero.next': 'Next slide', 'hero.pause': 'Pause slideshow', 'hero.play': 'Resume slideshow',
+      'hero.sr': 'Ting Hsiang Lion, Dragon & Drum Troupe', 'hero.label': 'Featured performances', 'hero.prev': 'Previous slide', 'hero.next': 'Next slide', 'hero.pause': 'Pause slideshow', 'hero.music': 'Music', 'hero.play': 'Resume slideshow',
       'slide.lion': 'Lion Dance', 'slide.lion.t': 'Auspicious lions for temple festivals and opening ceremonies',
       'slide.dragon': 'Dragon Dance', 'slide.dragon.t': 'Dragon troupes for parades and large events',
       'hero.credit': 'Dragon footage: <a href="https://www.youtube.com/watch?v=E7sEviPJxH8" target="_blank" rel="noopener">張ㄚ峻</a> (<a href="https://creativecommons.org/licenses/by/3.0/deed.zh_TW" target="_blank" rel="noopener">CC BY 3.0</a>), edited and color graded',
@@ -417,10 +417,23 @@
     map.forEach(function (m) { io.observe(m.el); });
   }
 
+  /* ---------------- hero 背景音樂（瀏覽器不准有聲自動播放，預設不播，按「音樂」鍵才播；切到別的分頁就暫停） ---------------- */
+  function initHeroSound() {
+    var btn = $('.carousel__sound'), audio = $('.hero__audio'); if (!btn || !audio) return;
+    var on = false;
+    function apply() {
+      btn.setAttribute('aria-pressed', String(on));
+      if (on && !document.hidden) { var p = audio.play(); if (p && p.catch) p.catch(function () { on = false; btn.setAttribute('aria-pressed', 'false'); }); }
+      else audio.pause();
+    }
+    btn.addEventListener('click', function () { on = !on; apply(); });
+    document.addEventListener('visibilitychange', apply);
+  }
+
   /* ---------------- boot ---------------- */
   function boot() {
     setLang(lang);
-    initHeader(); $$('.carousel').forEach(initCarousel); initForm(); initAdminEntry(); initMotion();
+    initHeader(); $$('.carousel').forEach(initCarousel); initHeroSound(); initForm(); initAdminEntry(); initMotion();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
