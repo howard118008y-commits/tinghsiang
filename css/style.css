@@ -240,6 +240,13 @@ html[lang=zh-Hant] :is(.intro__title,.footer__tagline){font-family:"Noto Sans TC
 .stories__row{--n:2.3;--g:12px;list-style:none;margin:0;padding:0 0 12px;display:flex;gap:var(--g);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior-x:contain}
 @media (min-width:600px){.stories__row{--n:3.5;--g:14px}}
 @media (min-width:1024px){.stories__row{--n:5.5}}
+.stories__wrap{position:relative}
+.stories__nav{position:absolute;top:calc(50% - 22px);transform:translateY(-50%);z-index:2;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(246,241,236,.4);background:rgba(20,11,11,.72);color:var(--light);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:color .3s ease,border-color .3s ease}
+.stories__nav svg{width:10px;height:20px}
+.stories__nav--prev{left:8px}.stories__nav--next{right:8px}
+.stories__nav:hover{color:var(--accent-gold);border-color:var(--accent-gold)}
+.stories__nav:focus-visible{outline:2px solid var(--light);outline-offset:2px}
+.stories__nav[hidden]{display:none}
 .story-item{flex:0 0 calc((100% - (var(--n) - 1) * var(--g)) / var(--n));min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px}
 .story-card{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;border:0;overflow:hidden;background:var(--surface);color:var(--light);cursor:pointer;font:inherit;text-align:left}
 .story-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}

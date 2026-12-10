@@ -115,4 +115,26 @@
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
   cards.forEach(function (c) { c.addEventListener('click', function () { open(c); }); });
+
+  // 卡片列左右按鈕：一次捲過一整頁完整卡片；到頭或到尾就藏起該側按鈕
+  var rowPrev = document.querySelector('.stories__nav--prev'), rowNext = document.querySelector('.stories__nav--next');
+  if (!rowPrev || !rowNext) return;
+  function rowStep() {
+    var gap = parseFloat(getComputedStyle(row).columnGap) || 0;
+    var w = row.querySelector('.story-item').getBoundingClientRect().width + gap;
+    return w * Math.max(1, Math.floor((row.clientWidth + gap) / w));
+  }
+  function rowScroll(dir) { row.scrollBy({ left: dir * rowStep(), behavior: reduce.matches ? 'auto' : 'smooth' }); }
+  function rowUpdate() {
+    var a = document.activeElement;
+    rowPrev.hidden = row.scrollLeft <= 2;
+    rowNext.hidden = row.scrollLeft + row.clientWidth >= row.scrollWidth - 2;
+    if (a === rowPrev && rowPrev.hidden && !rowNext.hidden) rowNext.focus();
+    if (a === rowNext && rowNext.hidden && !rowPrev.hidden) rowPrev.focus();
+  }
+  rowPrev.addEventListener('click', function () { rowScroll(-1); });
+  rowNext.addEventListener('click', function () { rowScroll(1); });
+  row.addEventListener('scroll', rowUpdate, { passive: true });
+  window.addEventListener('resize', rowUpdate);
+  rowUpdate();
 })();
