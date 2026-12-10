@@ -116,6 +116,39 @@
   }
   cards.forEach(function (c) { c.addEventListener('click', function () { open(c); }); });
 
+  // IG 新影片：GitHub Actions 每天寫進 ig/stories.json（只在 Pages 上有）；HTML 已寫死的不重複，依日期插入
+  function addCards(items) {
+    if (dlg && !dlg.hidden) return;
+    var have = {}; cards.forEach(function (c) { have[c.dataset.code] = 1; });
+    items.forEach(function (s) {
+      if (!s || !s.code || !s.src || !s.date || have[s.code]) return;
+      have[s.code] = 1;
+      var li = document.createElement('li'); li.className = 'story-item';
+      li.innerHTML = '<button type="button" class="story-card"><video preload="none" muted playsinline tabindex="-1" aria-hidden="true"></video>' +
+        '<span class="story-card__top"><span class="ig-ring">' + logo + '</span><span class="story-card__src"></span></span></button>' +
+        '<a class="story-item__link" target="_blank" rel="noopener"><span data-i18n="stories.src"></span> ↗</a>';
+      var btn = li.firstChild, v = btn.firstChild;
+      btn.dataset.src = s.src; btn.dataset.code = s.code; btn.dataset.date = s.date;
+      v.src = s.src; v.poster = s.src.replace(/\.mp4$/, '.jpg');
+      li.querySelector('.story-card__src').textContent = '@ting_hsiang · ' + s.date;
+      li.querySelector('.story-item__link').href = IG + s.code + '/';
+      li.querySelector('[data-i18n]').textContent = t('stories.src');
+      btn.addEventListener('click', function () { open(btn); });
+      var older = Array.prototype.filter.call(row.querySelectorAll('.story-card'), function (c) { return c.dataset.date < s.date; })[0];
+      row.insertBefore(li, older ? older.parentNode : null);
+    });
+    cards = Array.prototype.slice.call(row.querySelectorAll('.story-card'));
+    labelCards();
+    if (dlg) { dlg.remove(); dlg = null; } // 進度條數量跟著卡片數，下次打開重建
+    if (rowPrev && rowNext) rowUpdate();
+  }
+  if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+    fetch('ig/stories.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && d.items) addCards(d.items); })
+      .catch(function () { /* 沒有清單就只顯示寫死的 */ });
+  }
+
   // 卡片列左右按鈕：一次捲過一整頁完整卡片；到頭或到尾就藏起該側按鈕
   var rowPrev = document.querySelector('.stories__nav--prev'), rowNext = document.querySelector('.stories__nav--next');
   if (!rowPrev || !rowNext) return;

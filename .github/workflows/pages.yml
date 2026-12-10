@@ -1,0 +1,56 @@
+# 由 官網/_tools/deploy-pages.sh 複製進 repo 的 .github/；改這裡，不要改 repo 裡的副本。
+# push：直接部署。每天台灣 03:17 和手動觸發：先抓 IG 新影片（有設 IG_TOKEN、IG_USER_ID 才跑），有新的就 commit，再部署。
+name: pages
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 19 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  actions: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: IG 新影片
+        if: github.event_name != 'push'
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: |
+          if [ -z "$IG_TOKEN" ] || [ -z "$IG_USER_ID" ]; then echo '未設定 IG_TOKEN / IG_USER_ID，略過'; exit 0; fi
+          command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -yq ffmpeg; }
+          python3 .github/ig_sync.py
+          git add ig
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'IG 新影片'
+            git push -q
+          fi
+      - name: 重新啟用排程（GitHub 會停用 60 天沒動靜的排程）
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/pages.yml/enable"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
