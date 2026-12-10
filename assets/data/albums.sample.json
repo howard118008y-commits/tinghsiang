@@ -1,0 +1,73 @@
+[
+ {
+  "id": "1563954192408550",
+  "title": "出陣紀錄",
+  "date": "2026-06-27",
+  "year": 2026,
+  "types": [
+   "其他"
+  ],
+  "occasion": "其他",
+  "client": "",
+  "count": 20,
+  "cover": "assets/works/1563954192408550.jpg",
+  "url": "https://www.facebook.com/media/set/?set=a.1563954192408550&type=3"
+ },
+ {
+  "id": "1548040477333255",
+  "title": "大年初九Dior開工 祥獅獻瑞",
+  "date": "2026-02-25",
+  "year": 2026,
+  "types": [
+   "醒獅"
+  ],
+  "occasion": "企業",
+  "client": "Dior",
+  "count": 7,
+  "cover": "assets/works/1548040477333255.jpg",
+  "url": "https://www.facebook.com/media/set/?set=a.1548040477333255&type=3"
+ },
+ {
+  "id": "1548044337332869",
+  "title": "大年初四迎財神 祥獅獻瑞 戰鼓雄風",
+  "date": "2026-02-20",
+  "year": 2026,
+  "types": [
+   "醒獅",
+   "戰鼓"
+  ],
+  "occasion": "其他",
+  "client": "",
+  "count": 11,
+  "cover": "assets/works/1548044337332869.jpg",
+  "url": "https://www.facebook.com/media/set/?set=a.1548044337332869&type=3"
+ },
+ {
+  "id": "1548052350665401",
+  "title": "艋舺將軍廟遶境大典～ 翔鼎巨龍威震撼",
+  "date": "2025-11-21",
+  "year": 2025,
+  "types": [
+   "巨龍"
+  ],
+  "occasion": "宮廟",
+  "client": "艋舺將軍廟",
+  "count": 149,
+  "cover": "assets/works/1548052350665401.jpg",
+  "url": "https://www.facebook.com/media/set/?set=a.1548052350665401&type=3"
+ },
+ {
+  "id": "1548056913998278",
+  "title": "板橋慈后宮 翔鼎巨龍騰躍躍",
+  "date": "2025-03-01",
+  "year": 2025,
+  "types": [
+   "巨龍"
+  ],
+  "occasion": "宮廟",
+  "client": "板橋慈后宮",
+  "count": 71,
+  "cover": "assets/works/1548056913998278.jpg",
+  "url": "https://www.facebook.com/media/set/?set=a.1548056913998278&type=3"
+ }
+]

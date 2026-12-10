@@ -1,0 +1,424 @@
+/* 翔鼎龍獅戰鼓團 官網 — 共用腳本（i18n、header、輪播、詢價表單） */
+(function () {
+  'use strict';
+
+  // 待團方提供 LINE 官方帳號 ID
+  var LINE_ID = 'LINE_ID_TBD';
+  // 前台在 GitHub Pages，表單與後台在 Railway；本機 dev server 前後台同源
+  var API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '' : 'https://web-production-8db7847b.up.railway.app';
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------------- i18n ---------------- */
+  var DICT = {
+    zh: {
+      'title.home': '翔鼎龍獅戰鼓團｜醒獅、巨龍、戰鼓演出邀約',
+      'title.works': '歷年作品｜翔鼎龍獅戰鼓團',
+      'skip': '跳到主要內容',
+      'brand.sub': '翔鼎藝研坊<br class="brand-br">龍獅戰鼓團',
+      'nav.home': '首頁', 'nav.works': '作品', 'nav.industries': '服務對象', 'nav.collab': '合作邀約', 'nav.contact': '聯絡我們',
+      'nav.label': '主選單', 'nav.toggle': '開關選單', 'nav.homeLabel': '翔鼎龍獅戰鼓團 首頁', 'lang.label': '切換語言',
+      'nav.cta': '邀演洽詢', 'intro.sur': '翔鼎藝研坊',
+      'hero.sr': '翔鼎龍獅戰鼓團', 'hero.label': '首頁主視覺輪播', 'hero.prev': '上一張', 'hero.next': '下一張', 'hero.pause': '暫停輪播', 'hero.play': '繼續輪播',
+      'slide.lion': '醒獅', 'slide.lion.t': '宮廟慶典、開幕剪綵的祥獅獻瑞',
+      'slide.dragon': '巨龍', 'slide.dragon.t': '遶境與大型活動的巨龍陣',
+      'slide.drum': '戰鼓', 'slide.drum.t': '震撼開場的戰鼓陣',
+      'slider.label': '翔鼎出陣精選', 'cta2.title': '告訴我們你的活動', 'tile.parade': '遶境',
+      'lineup.title': '龍獅戰鼓的<span class="accent">陣容</span>',
+      'h1': '<span class="nw accent">醒獅、巨龍、戰鼓——</span><span class="nw">宮廟遶境、企業商演、</span><span class="nw">開幕慶典的龍獅戰鼓團</span>',
+      'statement.title': '<span class="nw">200 多本出陣相簿，</span><span class="nw">從 2014 年記到今天</span>',
+      'statement.cta': '看歷年作品',
+      'mosaic.title': '歷年作品', 'mosaic.desc': '從宮廟遶境到百貨週年慶，每一場出陣都有相簿留下。', 'mosaic.cta': '看全部作品', 'mosaic.by': '翔鼎 x',
+      'tag.dragon': '巨龍', 'tag.lion': '醒獅', 'tag.drum': '戰鼓',
+      'ind.title': '服務對象',
+      'ind.temple': '宮廟慶典', 'ind.parade': '遶境進香', 'ind.corp': '企業商演', 'ind.opening': '開幕剪綵', 'ind.banquet': '尾牙春酒', 'ind.mall': '百貨節慶', 'ind.private': '私人活動',
+      'form.title1': '告訴我們你的活動，', 'form.title2': '我們幫你排好陣容。',
+      'form.name': '姓名', 'form.contact': '電話或 LINE ID', 'form.org': '單位名稱（公司或宮廟）', 'form.date': '活動日期', 'form.place': '活動地點', 'form.message': '需求說明',
+      'form.optional': ' (選填)', 'form.submit': '送出', 'form.problem': '請修正以下問題',
+      'form.done': '已收到你的需求。我們會盡快用電話或 LINE 聯絡你，報價前會先確認日期、地點和陣容。',
+      'form.hp': '請勿填寫', 'form.sending': '送出中…', 'form.privacy': '您填寫的資料僅用於本次邀演聯繫與報價，結案後保存 12 個月即刪除。',
+      'form.fail': '送出失敗，請直接來電：', 'form.busy': '送出太頻繁，請稍後再試或直接來電：',
+      'err.required': '請填寫「{label}」', 'err.max': '「{label}」最多 {max} 個字',
+      'news.title': '最新出陣', 'news.more': '看相簿', 'news.pre': '共', 'news.suf': '張照片', 'tag.other': '其他',
+      'band.title': '邀演洽詢',
+      'foot.tag': '<span class="nw">醒獅、巨龍、戰鼓——</span><span class="nw">宮廟遶境、企業商演、</span><span class="nw">開幕慶典</span>', 'foot.cta': '邀演洽詢', 'footer.partners': '合作單位',
+      'footer.site': '網站', 'footer.phone': '洽詢電話', 'footer.social': '社群',
+      'footer.xiaopi': '0981-142-292（小屁）', 'footer.agou': '0930-311-370（阿狗）',
+      'footer.copy': '© {year} 翔鼎藝研坊 龍獅戰鼓團',
+      'eb.ig': 'INSTAGRAM', 'stories.title': '<span class="nw">限時動態</span>', 'stories.label': '限時動態',
+      'stories.lead': '取自翔鼎 Instagram 的貼文影片，點開全螢幕播放，每支都附原文連結。', 'stories.follow': '追蹤 @ting_hsiang',
+      'stories.src': '在 Instagram 看原文', 'stories.open': '播放 {d} 的影片', 'stories.dialog': '限時動態播放器',
+      'stories.close': '關閉', 'stories.prev': '上一支', 'stories.next': '下一支', 'stories.unmute': '開啟聲音', 'stories.mute': '關閉聲音',
+      'stories.pos': '第 {n} 支，共 {m} 支',
+      'works.title': '歷年作品', 'works.desc': '翔鼎從 2014 年至今的出陣相簿，點進去會開啟 Facebook 相簿。',
+      'works.filters': '篩選', 'works.search': '搜尋', 'works.empty': '沒有符合的作品，換個條件看看。', 'works.searchHint': '標題或客戶',
+      'works.type': '類型', 'works.occasion': '場合', 'works.year': '年份', 'works.all': '全部',
+      'works.photos': '共 {n} 張照片', 'works.albums': '{n} 本相簿', 'works.by': '翔鼎 x {c}',
+      'works.more': '載入更多', 'works.view': '看相簿', 'works.count': '共 {n} 件作品',
+      'opt.dragon': '巨龍', 'opt.lion': '醒獅', 'opt.drum': '戰鼓', 'opt.other': '其他', 'opt.temple': '宮廟', 'opt.corp': '企業',
+      'hero.works': '看作品', 'hero.thumbs': '選擇演出類型', 'totop': '回頂端',
+      'intro.lead': '醒獅、巨龍、戰鼓整團出陣，宮廟遶境、企業商演、開幕慶典、尾牙春酒，全台都能出陣。',
+      'eb.albums': 'ALBUMS', 'eb.works': 'SINCE 2014', 'eb.lineup': 'LION · DRAGON · DRUMS', 'eb.news': 'ON STAGE', 'eb.booking': 'BOOKING'
+    },
+    en: {
+      'title.home': 'Ting Hsiang Lion, Dragon & Drum Troupe | Book a Performance',
+      'title.works': 'Our Work | Ting Hsiang Lion, Dragon & Drum Troupe',
+      'skip': 'Skip to main content',
+      'brand.sub': 'Ting Hsiang<br class="brand-br">Lion · Dragon · Drums',
+      'nav.home': 'Home', 'nav.works': 'Works', 'nav.industries': 'Who We Serve', 'nav.collab': 'Work With Us', 'nav.contact': 'Contact',
+      'nav.label': 'Main menu', 'nav.toggle': 'Toggle menu', 'nav.homeLabel': 'Ting Hsiang troupe home', 'lang.label': 'Change language',
+      'nav.cta': 'Book Us', 'intro.sur': 'Ting Hsiang Art Studio',
+      'hero.sr': 'Ting Hsiang Lion, Dragon & Drum Troupe', 'hero.label': 'Featured performances', 'hero.prev': 'Previous slide', 'hero.next': 'Next slide', 'hero.pause': 'Pause slideshow', 'hero.play': 'Resume slideshow',
+      'slide.lion': 'Lion Dance', 'slide.lion.t': 'Auspicious lions for temple festivals and opening ceremonies',
+      'slide.dragon': 'Dragon Dance', 'slide.dragon.t': 'Dragon troupes for parades and large events',
+      'slide.drum': 'War Drums', 'slide.drum.t': 'A war-drum line to open the show',
+      'slider.label': 'Performance highlights', 'cta2.title': 'Tell us about your event', 'tile.parade': 'Parades',
+      'lineup.title': 'Our <span class="accent">lineup</span>',
+      'h1': '<span class="accent">Lion dance, dragon dance and drums</span>: a troupe for temple parades, corporate shows and grand openings',
+      'statement.title': '200+ photo albums, kept since 2014',
+      'statement.cta': 'See our work',
+      'mosaic.title': 'Our Work', 'mosaic.desc': 'From temple parades to department-store anniversaries, every performance is kept in an album.', 'mosaic.cta': 'View all work', 'mosaic.by': 'Ting Hsiang x',
+      'tag.dragon': 'Dragon', 'tag.lion': 'Lion', 'tag.drum': 'Drums',
+      'ind.title': 'Who we serve',
+      'ind.temple': 'Temple festivals', 'ind.parade': 'Parades & pilgrimages', 'ind.corp': 'Corporate shows', 'ind.opening': 'Grand openings', 'ind.banquet': 'Year-end banquets', 'ind.mall': 'Mall festivals', 'ind.private': 'Private events',
+      'form.title1': 'Tell us about your event.', 'form.title2': "We'll line up the troupe.",
+      'form.name': 'Name', 'form.contact': 'Phone or LINE ID', 'form.org': 'Organization (company or temple)', 'form.date': 'Event date', 'form.place': 'Venue', 'form.message': 'Message',
+      'form.optional': ' (optional)', 'form.submit': 'Submit', 'form.problem': "There's a problem",
+      'form.done': "Thank you. We have your request and will contact you by phone or LINE soon. Before quoting, we'll confirm the date, venue and lineup.",
+      'form.hp': 'Do not fill this in', 'form.sending': 'Sending…', 'form.privacy': 'Your details are used only to contact you about this booking and quote, and are deleted 12 months after the case closes.',
+      'form.fail': 'Sending failed. Please call us: ', 'form.busy': 'Too many requests. Please try again later or call us: ',
+      'err.required': 'The field {label} is required', 'err.max': 'The field {label} must be at most {max} characters',
+      'news.title': 'Latest Performances', 'news.more': 'View album', 'news.pre': ' ', 'news.suf': 'photos', 'tag.other': 'Other',
+      'band.title': 'Book Us',
+      'foot.tag': 'Lion dance, dragon dance and drums for temple parades, corporate shows and grand openings', 'foot.cta': 'Book a performance', 'footer.partners': 'Partners',
+      'footer.site': 'Site', 'footer.phone': 'Call us', 'footer.social': 'Social',
+      'footer.xiaopi': '0981-142-292 (Xiaopi)', 'footer.agou': '0930-311-370 (Agou)',
+      'footer.copy': '© {year} Ting Hsiang Art Studio. Lion, Dragon & Drum Troupe',
+      'eb.ig': 'INSTAGRAM', 'stories.title': '<span class="nw">Stories</span>', 'stories.label': 'Stories',
+      'stories.lead': 'Videos from the Ting Hsiang Instagram posts. Open one to play it full screen; each links back to the original post.', 'stories.follow': 'Follow @ting_hsiang',
+      'stories.src': 'View on Instagram', 'stories.open': 'Play the video from {d}', 'stories.dialog': 'Stories player',
+      'stories.close': 'Close', 'stories.prev': 'Previous video', 'stories.next': 'Next video', 'stories.unmute': 'Turn sound on', 'stories.mute': 'Turn sound off',
+      'stories.pos': 'Video {n} of {m}',
+      'works.title': 'Our Work', 'works.desc': 'Performance albums from 2014 to today. Each card opens its Facebook album.',
+      'works.filters': 'Filters', 'works.search': 'Search', 'works.empty': 'No matching work. Try different filters.', 'works.searchHint': 'Title or client',
+      'works.type': 'Type', 'works.occasion': 'Occasion', 'works.year': 'Year', 'works.all': 'All',
+      'works.photos': '{n} photos', 'works.albums': '{n} albums', 'works.by': 'Ting Hsiang x {c}',
+      'works.more': 'Load more', 'works.view': 'View album', 'works.count': '{n} albums',
+      'opt.dragon': 'Dragon', 'opt.lion': 'Lion', 'opt.drum': 'Drums', 'opt.other': 'Other', 'opt.temple': 'Temple', 'opt.corp': 'Corporate',
+      'hero.works': 'See the work', 'hero.thumbs': 'Choose a performance', 'totop': 'Back to top',
+      'intro.lead': 'Lion dance, dragon dance and war drums as one full troupe, for temple parades, corporate shows, grand openings and year-end banquets anywhere in Taiwan.',
+      'eb.albums': 'ALBUMS', 'eb.works': 'SINCE 2014', 'eb.lineup': 'LION · DRAGON · DRUMS', 'eb.news': 'ON STAGE', 'eb.booking': 'BOOKING'
+    }
+  };
+  var lang = 'zh';
+  try { if (localStorage.getItem('lang') === 'en') lang = 'en'; } catch (e) { /* ignore */ }
+
+  function t(key, vars) {
+    var s = (DICT[lang] && DICT[lang][key]) || DICT.zh[key] || key;
+    if (vars) Object.keys(vars).forEach(function (k) { s = s.split('{' + k + '}').join(vars[k]); });
+    return s;
+  }
+  function applyI18n(root) {
+    root = root || document;
+    var year = new Date().getFullYear();
+    $$('[data-i18n]', root).forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n'), { year: year }); });
+    $$('[data-i18n-html]', root).forEach(function (el) { el.innerHTML = t(el.getAttribute('data-i18n-html')); });
+    $$('[data-i18n-attr]', root).forEach(function (el) {
+      el.getAttribute('data-i18n-attr').split(';').forEach(function (pair) {
+        var p = pair.split(':'); if (p.length === 2) el.setAttribute(p[0], t(p[1]));
+      });
+    });
+    var tk = document.body.getAttribute('data-title-key');
+    if (tk) document.title = t(tk);
+  }
+  function setLang(l) {
+    lang = l === 'en' ? 'en' : 'zh';
+    try { localStorage.setItem('lang', lang); } catch (e) { /* ignore */ }
+    document.documentElement.lang = lang === 'en' ? 'en' : 'zh-Hant';
+    applyI18n();
+    var cur = $('#lang-current'); if (cur) cur.textContent = lang === 'en' ? 'EN' : '繁中';
+    var sel = $('#language-switcher'); if (sel) sel.value = lang;
+    document.dispatchEvent(new CustomEvent('langchange', { detail: { lang: lang } }));
+  }
+  window.TH = { t: t, getLang: function () { return lang; } };
+
+  /* ---------------- header ---------------- */
+  function initHeader() {
+    var burger = $('.header__hamburger-menu'), side = $('#side-nav');
+    var sw = $('#lang-switch'), swBtn = $('.language-switcher__active-lang', sw), swList = $('#language-switcher-list');
+
+    function menuOpen() { return !side.hidden; }
+    function openMenu() {
+      side.hidden = false; burger.setAttribute('aria-expanded', 'true');
+      document.body.classList.add('overflow-hidden', 'menu-open'); document.documentElement.classList.add('overflow-hidden');
+      var first = $('a', side); if (first) first.focus();
+    }
+    function closeMenu(returnFocus) {
+      side.hidden = true; burger.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('overflow-hidden', 'menu-open'); document.documentElement.classList.remove('overflow-hidden');
+      if (returnFocus) burger.focus();
+    }
+    burger.addEventListener('click', function () { menuOpen() ? closeMenu(true) : openMenu(); });
+    $$('a', side).forEach(function (a) { a.addEventListener('click', function () { closeMenu(false); }); });
+    window.addEventListener('resize', function () { if (window.innerWidth >= 1024 && menuOpen()) closeMenu(false); });
+
+    // header 疊在 hero 上（absolute）；捲過 200px 加 class 換半透明底
+    var hd = $('.header');
+    function onScroll() { hd.classList.toggle('is-scrolled', (window.scrollY || window.pageYOffset) > 200); }
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    function closeLang(returnFocus) {
+      swList.hidden = true; sw.classList.remove('language-switcher--open'); swBtn.setAttribute('aria-expanded', 'false');
+      if (returnFocus) swBtn.focus();
+    }
+    swBtn.addEventListener('click', function () {
+      var open = swList.hidden;
+      swList.hidden = !open; sw.classList.toggle('language-switcher--open', open); swBtn.setAttribute('aria-expanded', String(open));
+    });
+    $$('.language-switcher__lang', swList).forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); closeLang(true); });
+    });
+    $('#language-switcher').addEventListener('change', function (e) { setLang(e.target.value); });
+    document.addEventListener('click', function (e) { if (!swList.hidden && !sw.contains(e.target)) closeLang(false); });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        if (menuOpen()) { closeMenu(true); }
+        else if (!swList.hidden) { closeLang(true); }
+        return;
+      }
+      if (e.key === 'Tab' && menuOpen()) {
+        var f = [burger].concat($$('a, select', side)).filter(function (el) { return el && el.offsetParent !== null; });
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    $$('.header__logo').forEach(function (a) { a.addEventListener('click', function () { if (menuOpen()) closeMenu(false); }); });
+  }
+
+  /* ---------------- carousel（橫向滑動：data-speed 為滑動 ms，data-delay＋data-speed 為自動換張週期；data-hover-pause 滑鼠停上暫停） ---------------- */
+  function initCarousel(root) {
+    var slides = $$('.carousel__slide', root), n = slides.length; if (!n) return;
+    var DELAY = +root.getAttribute('data-delay') || 4000, FADE = +root.getAttribute('data-speed') || 1000;
+    var hasVideo = root.hasAttribute('data-video');
+    var mobile = window.matchMedia('(max-width: 599px)');
+    var cur = -1, timer = 0, paused = reduceMotion.matches, visible = true, hover = false, leaveTimer = 0;
+    var pauseBtn = $('.carousel__pause', root), thumbs = $$('[data-slide]', root);
+
+    function setSources(slide) {
+      var v = $('video', slide), m = mobile.matches, base = slide.getAttribute('data-video');
+      if (!v || v.getAttribute('data-mode') === (m ? 'm' : 'd')) return;
+      v.setAttribute('data-mode', m ? 'm' : 'd');
+      v.poster = slide.getAttribute(m ? 'data-poster-m' : 'data-poster');
+      while (v.firstChild) v.removeChild(v.firstChild);
+      var sfx = m ? '-m' : '';
+      [['.av1.mp4', 'video/mp4; codecs="av01.0.08M.08"'], ['.mp4', 'video/mp4']].forEach(function (it) {
+        var s = document.createElement('source'); s.src = base + sfx + it[0]; s.type = it[1]; v.appendChild(s);
+      });
+      v.load();
+    }
+    function sync() {
+      if (!hasVideo) return;
+      slides.forEach(function (sl, i) {
+        var v = $('video', sl); if (!v) return;
+        if (i === cur && !paused && visible && !reduceMotion.matches && !document.hidden) {
+          setSources(sl);
+          var p = v.play(); if (p && p.catch) p.catch(function () { /* 自動播放被擋時顯示 poster */ });
+        } else if (i === cur) { v.pause(); }
+        else { setTimeout(function () { if (slides.indexOf(sl) !== cur) v.pause(); }, FADE); }
+      });
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (!paused && !hover && visible && !document.hidden) timer = setTimeout(function () { show(cur + 1, 1); }, DELAY + FADE);
+    }
+    function show(i, dir) {
+      i = (i % n + n) % n;
+      var prev = cur; cur = i; dir = dir || 1;
+      var slide = prev > -1 && prev !== i && !reduceMotion.matches;
+      clearTimeout(leaveTimer);
+      slides.forEach(function (sl, k) {
+        sl.classList.toggle('is-active', k === i); sl.setAttribute('aria-hidden', k === i ? 'false' : 'true');
+        sl.classList.toggle('is-leaving', slide && k === prev);
+        sl.setAttribute('aria-label', (k + 1) + ' / ' + n);
+        if (!(slide && (k === i || k === prev))) { sl.style.transition = ''; sl.style.transform = ''; }
+      });
+      if (slide) {
+        var a = slides[i], b = slides[prev], tr = 'transform ' + FADE + 'ms ease';
+        a.style.transition = 'none'; a.style.transform = 'translateX(' + (dir * 100) + '%)';
+        void a.offsetWidth;
+        a.style.transition = tr; a.style.transform = 'translateX(0)';
+        b.style.transition = tr; b.style.transform = 'translateX(' + (-dir * 100) + '%)';
+        leaveTimer = setTimeout(function () { b.classList.remove('is-leaving'); b.style.transition = ''; b.style.transform = ''; }, FADE);
+      }
+      thumbs.forEach(function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+      root.setAttribute('data-index', i);
+      sync(); schedule();
+    }
+    function setPaused(p) {
+      paused = p; root.classList.toggle('is-paused', p); root.setAttribute('data-paused', p ? '1' : '0');
+      if (pauseBtn) { pauseBtn.setAttribute('aria-pressed', String(p)); pauseBtn.setAttribute('aria-label', t(p ? 'hero.play' : 'hero.pause')); }
+      sync(); schedule();
+    }
+    $('.carousel__prev', root).addEventListener('click', function () { show(cur - 1, -1); });
+    $('.carousel__next', root).addEventListener('click', function () { show(cur + 1, 1); });
+    if (pauseBtn) pauseBtn.addEventListener('click', function () { setPaused(!paused); });
+    thumbs.forEach(function (b) {
+      b.addEventListener('click', function () { var k = +b.getAttribute('data-slide'); if (k !== cur) show(k, k > cur ? 1 : -1); });
+    });
+    if (root.hasAttribute('data-hover-pause')) {
+      root.addEventListener('mouseenter', function () { hover = true; schedule(); });
+      root.addEventListener('mouseleave', function () { hover = false; schedule(); });
+    }
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1, -1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1, 1); }
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; sync(); schedule(); }, { threshold: 0.1 }).observe(root);
+    }
+    document.addEventListener('visibilitychange', function () { sync(); schedule(); });
+    if (mobile.addEventListener) mobile.addEventListener('change', function () { slides.forEach(function (sl) { var v = $('video', sl); if (v) v.removeAttribute('data-mode'); }); sync(); });
+    if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', function () { if (reduceMotion.matches) setPaused(true); });
+    document.addEventListener('langchange', function () { if (pauseBtn) pauseBtn.setAttribute('aria-label', t(paused ? 'hero.play' : 'hero.pause')); });
+    setPaused(paused); show(0);
+  }
+
+  /* ---------------- inquiry form ---------------- */
+  function initForm() {
+    var form = $('#inquiry'); if (!form) return;
+    var summary = $('#error-summary'), list = $('.errorList', summary);
+    var rules = [
+      { id: 'Name', label: 'form.name', req: true, max: 50 },
+      { id: 'Contact', label: 'form.contact', req: true, max: 100 },
+      { id: 'Message', label: 'form.message', req: true, max: 1000 }
+    ];
+    function clearError(id) {
+      var input = document.getElementById(id), err = document.getElementById(id + '-error');
+      input.removeAttribute('aria-invalid'); err.hidden = true; err.textContent = '';
+    }
+    function validate() {
+      var errors = [];
+      list.innerHTML = '';
+      $$('.form__field input, .form__field textarea', form).forEach(function (el) { clearError(el.id); });
+      rules.forEach(function (r) {
+        var input = document.getElementById(r.id), v = input.value.trim(), label = t(r.label), msg = '';
+        if (r.req && !v) msg = t('err.required', { label: label });
+        else if (v.length > r.max) msg = t('err.max', { label: label, max: r.max });
+        if (msg) errors.push({ id: r.id, msg: msg });
+      });
+      errors.forEach(function (e) {
+        var input = document.getElementById(e.id), err = document.getElementById(e.id + '-error');
+        input.setAttribute('aria-invalid', 'true'); err.textContent = e.msg; err.hidden = false;
+        var li = document.createElement('li'), a = document.createElement('a');
+        a.href = '#' + e.id; a.textContent = e.msg;
+        a.addEventListener('click', function (ev) { ev.preventDefault(); input.focus(); });
+        li.appendChild(a); list.appendChild(li);
+      });
+      summary.hidden = errors.length === 0;
+      return errors;
+    }
+    var submitBtn = $('.form__submit', form), submitLabel = $('[data-i18n]', submitBtn);
+    var sending = false, failBox = null;
+    function setSending(on) {
+      sending = on; submitBtn.disabled = on;
+      submitLabel.setAttribute('data-i18n', on ? 'form.sending' : 'form.submit');
+      submitLabel.textContent = t(on ? 'form.sending' : 'form.submit');
+    }
+    // 送出失敗：表單上方顯示錯誤＋兩支洽詢電話（tel: 連結）
+    function showFail(key) {
+      if (failBox) failBox.remove();
+      failBox = document.createElement('div');
+      failBox.className = 'errorSummary'; failBox.id = 'submit-error';
+      failBox.setAttribute('role', 'alert'); failBox.tabIndex = -1;
+      var msg = document.createElement('p'); msg.className = 'errorSummary__heading'; msg.setAttribute('data-i18n', key);
+      var phones = document.createElement('ul'); phones.className = 'errorList';
+      [['0981142292', 'footer.xiaopi'], ['0930311370', 'footer.agou']].forEach(function (ph) {
+        var li = document.createElement('li'), a = document.createElement('a');
+        a.href = 'tel:' + ph[0]; a.setAttribute('data-i18n', ph[1]); li.appendChild(a); phones.appendChild(li);
+      });
+      failBox.appendChild(msg); failBox.appendChild(phones);
+      form.insertBefore(failBox, form.firstChild);
+      applyI18n(failBox);
+      failBox.focus();
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (sending) return;
+      if (failBox) { failBox.remove(); failBox = null; }
+      var errors = validate();
+      if (errors.length) { document.getElementById(errors[0].id).focus(); return; }
+      var v = function (id) { return document.getElementById(id).value.trim(); };
+      var hp = document.getElementById('Website');
+      var data = { name: v('Name'), contact: v('Contact'), organization: v('Organization'), eventDate: v('EventDate'), place: v('Place'), message: v('Message'), website: hp ? hp.value : '' };
+      setSending(true);
+      fetch(API + '/api/inquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (res) {
+          if (res.status !== 201) { showFail(res.status === 429 ? 'form.busy' : 'form.fail'); return; }
+          if (LINE_ID !== 'LINE_ID_TBD') {
+            var lines = ['【翔鼎詢價】', '姓名：' + v('Name'), '電話或 LINE ID：' + v('Contact')];
+            if (v('Organization')) lines.push('單位名稱：' + v('Organization'));
+            if (v('EventDate')) lines.push('活動日期：' + v('EventDate'));
+            if (v('Place')) lines.push('活動地點：' + v('Place'));
+            lines.push('需求說明：' + v('Message'));
+            window.open('https://line.me/R/oaMessage/' + LINE_ID + '/?' + encodeURIComponent(lines.join('\n')), '_blank');
+          }
+          form.hidden = true;
+          var c = $('#confirmation'); c.hidden = false;
+          $('.confirmationMessage__heading', c).focus();
+        }, function () { showFail('form.fail'); })
+        .then(function () { setSending(false); });
+    });
+    $$('.form__field input, .form__field textarea', form).forEach(function (el) {
+      el.addEventListener('input', function () {
+        if (el.getAttribute('aria-invalid') === 'true') { clearError(el.id); if (!$$('[aria-invalid="true"]', form).length) summary.hidden = true; }
+      });
+    });
+  }
+
+  /* ---------------- 後台入口：footer logo 1.5 秒內連點三下 ---------------- */
+  function initAdminEntry() {
+    var logo = $('.footer__logo'); if (!logo) return;
+    var taps = [];
+    logo.style.touchAction = 'manipulation'; // iOS 連點不觸發雙擊縮放
+    logo.addEventListener('click', function () {
+      var now = Date.now();
+      taps = taps.filter(function (x) { return now - x < 1500; });
+      taps.push(now);
+      if (taps.length >= 3) { taps = []; location.href = API + '/admin'; }
+    });
+  }
+
+  /* ---------------- motion（捲動進場；不支援或要求減少動態時完全不啟用） ---------------- */
+  function initMotion() {
+    if (!('IntersectionObserver' in window) || reduceMotion.matches || !$('.statement')) return;
+    document.documentElement.classList.add('motion');
+    var map = [];
+    function add(el, items) { if (el) map.push({ el: el, items: items }); }
+    $$('.section-head, .news__head').forEach(function (el) { add(el, [el]); });
+    ['.works-row', '.tiles__row', '.news__list', '.statement__tiles'].forEach(function (sel) {
+      $$(sel).forEach(function (g) { add(g, Array.prototype.slice.call(g.children)); });
+    });
+    map.forEach(function (m) { m.items.forEach(function (el, i) { el.classList.add('rv'); el.style.setProperty('--i', Math.min(i, 5)); }); });
+    add($('.intro'), []); add($('.statement'), []);
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        map.forEach(function (m) { if (m.el === e.target) { m.el.classList.add('is-in'); m.items.forEach(function (el) { el.classList.add('is-in'); }); } });
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    map.forEach(function (m) { io.observe(m.el); });
+  }
+
+  /* ---------------- boot ---------------- */
+  function boot() {
+    setLang(lang);
+    initHeader(); $$('.carousel').forEach(initCarousel); initForm(); initAdminEntry(); initMotion();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
