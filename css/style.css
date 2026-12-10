@@ -1,6 +1,6 @@
 /* 翔鼎龍獅戰鼓團 v7 — 深色劇場版。版型、字級節奏、區塊順序與互動依參考站逆向報告的量測值自行撰寫（無任何外部素材或程式碼）。
    配色：A 方案（取自翔鼎 FB 大頭貼 logo 色）。金色＝唯一強調色（導覽 current、區標題、主 CTA）；紅＝品牌色，只做細節點綴、大字與紅幕。
-   字體：Jost（拉丁）＋ Noto Sans TC（中文內文）＋ Noto Sans TC Black（標題，仿 logo 菱心體的粗黑；英文標題用 Helvetica），皆為 Google Fonts／系統字。 */
+   字體：Jost（拉丁）＋ Noto Sans TC（中文內文）＋ Reggae One（標題，仿 logo 菱心體的楔形筆畫；缺字由 Noto Sans TC Bold 補；英文標題用 Helvetica），皆為 Google Fonts／系統字。 */
 :root{
   --bg:#140B0B;--color-grey:#241716;--surface:#321F1D;--primary-color:#E02326;--deep-red:#6E121D;--accent-gold:#E8B85A;
   --cta-bg:#E8B85A;--cta-text:#1A0A0A;--light:#F6F1EC;--text-muted:#C9B8AE;--line:#4A2F2B;
@@ -419,13 +419,13 @@ html.motion .statement.is-in::after{transform:scaleX(0)}
   html.motion .statement::after{display:none}
 }
 
-/* ---------- 字體與文字顏色：標題改 logo 風格（2026-12-10 Sir 令）：中文 Noto Sans TC Black（logo 原字漢儀菱心體需商用授權）、英文 Helvetica（同 logo「HSIANG TING」）；內文 Noto Sans TC ---------- */
-:root{--tf:"Noto Sans TC","Noto Sans CJK TC","Helvetica Neue",Helvetica,Arial,sans-serif}
+/* ---------- 字體與文字顏色：標題改 logo 風格（2026-12-10 Sir 令）：中文 Reggae One＋Noto Sans TC Bold 補缺字（logo 原字漢儀菱心體需商用授權；比對見 參考網站/翔鼎logo/比對/免費替代字.png）、英文 Helvetica（同 logo「HSIANG TING」）；內文 Noto Sans TC ---------- */
+:root{--tf:"Reggae One","Noto Sans TC","Noto Sans CJK TC","Helvetica Neue",Helvetica,Arial,sans-serif}
 html[lang="en"]{--tf:"Helvetica Neue",Helvetica,Arial,"Noto Sans TC",sans-serif}
 /* 標題 */
-html[lang] :is(.hero__card-title,.section__title,.news__title,.band__title,.works__title,.intro__title,.footer__tagline,.feature__title,.statement__cta-title,.tile__label,.confirmationMessage__heading,.work-card__title,.news-card__title,.post-item__title,.errorSummary__heading){font-family:var(--tf);font-weight:600;letter-spacing:.06em;color:var(--light)}
-html[lang] :is(.hero__card-title,.section__title,.news__title,.band__title,.works__title,.intro__title,.footer__tagline){font-weight:900;font-size:clamp(30px,3.6vw,52px);line-height:1.25}
-html[lang] .hero__card-title{font-weight:900;font-size:clamp(52px,6.5vw,96px)}
+html[lang] :is(.hero__card-title,.section__title,.news__title,.band__title,.works__title,.intro__title,.footer__tagline,.feature__title,.statement__cta-title,.tile__label,.confirmationMessage__heading,.work-card__title,.news-card__title,.post-item__title,.errorSummary__heading){font-family:var(--tf);font-synthesis:none;font-weight:600;letter-spacing:.06em;color:var(--light)}
+html[lang] :is(.hero__card-title,.section__title,.news__title,.band__title,.works__title,.intro__title,.footer__tagline){font-weight:700;font-size:clamp(30px,3.6vw,52px);line-height:1.25}
+html[lang] .hero__card-title{font-weight:700;font-size:clamp(52px,6.5vw,96px)}
 html[lang="en"] .hero__card-title{font-size:clamp(34px,4.4vw,56px)} /* 英文字長，大字會換兩行把按鈕擠出大圖區 */
 html[lang] .intro__title{font-weight:700}
 html[lang] :is(.work-card__title,.news-card__title,.post-item__title,.feature__title,.statement__cta-title,.tile__label){color:var(--light)}
@@ -442,7 +442,7 @@ html[lang] .accent{color:var(--accent-gold)}
 .form__field label,.form__field input,.form__field textarea{color:#E3D8CF}
 /* 導覽 */
 .header__logo-text,.header__nav a,.language-switcher,.language-switcher-native select{font-weight:500}
-.header__side-nav a{font-family:var(--tf);font-size:24px;font-weight:600}
+.header__side-nav a{font-family:var(--tf);font-synthesis:none;font-size:24px;font-weight:600}
 .header__nav a{letter-spacing:.1em}
 /* 按鈕 */
 .btn,.el-btn,.works__more,.work-card__more,.news-card__more,.post-item__cta,.arrow-link,.to-top{font-weight:500}
