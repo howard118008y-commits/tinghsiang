@@ -2,8 +2,8 @@
    配色：A 方案（取自翔鼎 FB 大頭貼 logo 色）。金色＝唯一強調色（導覽 current、區標題、主 CTA）；紅＝品牌色，只做細節點綴、大字與紅幕。
    字體：Jost（拉丁）＋ Noto Sans TC（中文內文）＋ Noto Serif TC（中文標題），皆為 Google Fonts。 */
 :root{
-  --bg:#140B0B;--color-grey:#241716;--surface:#321F1D;--primary-color:#E02326;--deep-red:#6E121D;--accent-gold:#D4A84B;--gold-light:#F1D990;
-  --cta-bg:#D4A84B;--cta-text:#120909;--light:#F8F3E9;--text-muted:rgba(248,243,233,.72);--line:#4A2F2B;
+  --bg:#140B0B;--color-grey:#241716;--surface:#321F1D;--primary-color:#E02326;--deep-red:#6E121D;--accent-gold:#E6C068;--gold-light:#F7E3A6;
+  --cta-bg:#E6C068;--cta-text:#120909;--light:#F8F3E9;--text-muted:rgba(248,243,233,.72);--line:#4A2F2B;
   --font-sans:"Jost","Noto Sans TC",system-ui,sans-serif;
   --primary-font:var(--font-sans);
   --color-btn-focus:#F6F1EC;
@@ -40,7 +40,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 .btn--gold{background:var(--cta-bg);color:var(--cta-text)}
 .btn--gold:hover{opacity:.78}
 .btn--line{padding:9px 18px;border-color:var(--accent-gold);color:var(--gold-light);font-size:16px;letter-spacing:.12em}
-.btn--line:hover{border-color:var(--accent-gold);color:var(--gold-light);background:rgba(212,168,75,.15)}
+.btn--line:hover{border-color:var(--accent-gold);color:var(--gold-light);background:rgba(230,192,104,.15)}
 .btn--lg{padding:18px 52px;font-size:22px;letter-spacing:.2em}
 .arrow-link{display:inline-flex;align-items:center;gap:10px;width:fit-content;color:inherit;font-family:var(--font-sans);font-size:16px;line-height:1.6;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px;transition:opacity .5s ease-out,color .5s ease-out}
 .arrow-link svg{color:var(--accent-gold);flex-shrink:0}
@@ -424,8 +424,8 @@ html.motion .statement.is-in::after{transform:scaleX(0)}
 /* 標題 */
 html[lang] :is(.hero__card-title,.section__title,.news__title,.band__title,.works__title,.intro__title,.footer__tagline,.feature__title,.statement__cta-title,.tile__label,.confirmationMessage__heading,.work-card__title,.news-card__title,.post-item__title,.errorSummary__heading){font-family:var(--tf);font-weight:600;letter-spacing:.06em;color:var(--light)}
 html[lang] :is(.hero__card-title,.section__title,.news__title,.band__title,.works__title,.intro__title,.footer__tagline){font-weight:700;font-size:clamp(30px,3.6vw,52px);line-height:1.25}
-html[lang] .hero__card-title{font-weight:700;font-size:clamp(52px,6.5vw,96px);text-shadow:0 4px 24px rgba(0,0,0,.85),0 0 40px rgba(212,168,75,.15)}
-/* 文字色調比照台北建安宮官網（2026-12-10 Sir 令）：米白 #F8F3E9、淺金 #F1D990 副標、金 #D4A84B 標籤與按鈕、內文半透明米白、大標題字距 .2em */
+html[lang] .hero__card-title{font-weight:700;font-size:clamp(52px,6.5vw,96px);text-shadow:0 4px 24px rgba(0,0,0,.85),0 0 40px rgba(230,192,104,.15)}
+/* 文字色調比照台北建安宮官網（2026-12-10 Sir 令）：米白 #F8F3E9、淺金 #F7E3A6 副標、金 #E6C068 標籤與按鈕、內文半透明米白、大標題字距 .2em */
 html[lang="zh-Hant"] :is(.hero__card-title,.section__title,.news__title,.band__title,.works__title,.intro__title,.footer__tagline){letter-spacing:.2em}
 @media (max-width:599px){html[lang="zh-Hant"] :is(.section__title,.news__title,.band__title,.works__title,.intro__title,.footer__tagline){letter-spacing:.1em}} /* 手機 .2em 會把不換行的大標撐出畫面 */
 html[lang="en"] .hero__card-title{font-size:clamp(34px,4.4vw,56px)} /* 英文字長，大字會換兩行把按鈕擠出大圖區 */
