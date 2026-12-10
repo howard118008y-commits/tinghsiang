@@ -134,6 +134,10 @@ body.menu-open .header{background:transparent}
 .hero__more .btn--line{padding:9px 16px;font-size:18px}
 .hero__credit{position:absolute;z-index:3;right:12px;top:calc(var(--hm) - 30px);margin:0;font-size:12px;line-height:1.4;color:rgba(248,243,233,.8);text-shadow:0 1px 4px rgba(0,0,0,.8)} /* 第三方 CC BY 影片的姓名標示，壓在影片右下角 */
 .hero__credit a{color:inherit}
+/* 第 4 張：翔鼎 logo 收尾（三張影片輪完後出現，手機放在影片區，桌機放左半邊） */
+.hero__slide--end::after{display:none}
+.hero__end{position:absolute;inset:0 0 auto;height:var(--hm);display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,rgba(190,28,36,.45),rgba(18,9,9,0) 62%),#120909}
+.carousel__slide .hero__end img{width:min(72vw,calc(var(--hm) * .78));height:auto;aspect-ratio:1;box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 60px rgba(230,192,104,.18)}
 .hero__thumbs{position:absolute;z-index:3;left:var(--gutter);top:calc(var(--hm) + 22px);display:flex;gap:10px}
 .hero__thumb{width:44px;height:44px;padding:0;border:2px solid transparent;border-radius:50%;background:var(--surface);overflow:hidden;cursor:pointer;opacity:.55;transition:opacity .5s ease-out,border-color .5s ease-out}
 .hero__thumb img{width:100%;height:100%;object-fit:cover;border-radius:50%}
@@ -161,6 +165,8 @@ body.menu-open .header{background:transparent}
   .hero__more{gap:12px;margin-top:20px}
   .hero__more .btn--line{padding:11px 22px;font-size:20px}
   .hero__credit{right:clamp(12px,3vw,48px);font-size:13px}
+  .hero__end{height:100%;grid-template-columns:50%;background:radial-gradient(circle at 25% 50%,rgba(190,28,36,.45),rgba(18,9,9,0) 45%),#120909}
+  .carousel__slide .hero__end img{width:min(36vw,62vh,520px)}
   .hero__thumbs{left:50%;top:max(150px,28%);gap:12px}
   .hero__thumb{width:52px;height:52px}
   .hero .carousel__controls{height:auto;inset:0}
@@ -417,6 +423,8 @@ html.motion .hero .carousel__slide.is-active .hero__rule{animation:rise-in var(-
 html.motion .hero .carousel__slide.is-active .hero__card-line{animation:rise-in var(--dur-base) var(--ease-entrance) 320ms backwards}
 html.motion .hero .carousel__slide.is-active .hero__cta{animation:rise-in var(--dur-base) var(--ease-entrance) 440ms backwards}
 html.motion .hero .carousel__slide.is-active .hero__more{animation:rise-in var(--dur-base) var(--ease-entrance) 500ms backwards}
+html.motion .hero .carousel__slide.is-active .hero__end img{animation:logo-in var(--dur-slow) var(--ease-entrance) 250ms backwards}
+@keyframes logo-in{from{opacity:0;transform:scale(.86)}}
 html.motion .statement::after{content:"";position:absolute;inset:0;z-index:5;background:var(--deep-red);transform-origin:right;pointer-events:none;transition:transform var(--dur-base) var(--ease-entrance)}
 html.motion .statement.is-in::after{transform:scaleX(0)}
 
