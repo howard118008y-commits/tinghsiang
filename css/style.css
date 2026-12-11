@@ -327,6 +327,8 @@ html.story-open{overflow:hidden}
 .form__field label{display:block;margin-bottom:8px;font-size:16px;line-height:1.6;letter-spacing:.06em;color:var(--light)}
 .form__field .field__label{font-weight:400}
 .form__field .field__optional{font-weight:400;color:var(--text-muted)}
+.form__consent input[type=checkbox]{width:auto;margin-right:8px;vertical-align:middle}
+.form__consent .form__privacy{margin-top:6px}
 .form__privacy{grid-column:1/-1;margin:0;font-size:.9375rem;line-height:1.6;color:var(--text-muted)}
 .form__field input,.form__field textarea{display:block;width:100%;margin:0;padding:12px 14px;font-family:var(--font-sans);font-size:18px;line-height:1.6;color:var(--light);background:var(--bg);border:1px solid var(--line);border-radius:0;color-scheme:dark;transition:border-color .5s ease-out}
 .form__field input:hover,.form__field textarea:hover,.form__field input:focus,.form__field textarea:focus{border-color:var(--accent-gold)}

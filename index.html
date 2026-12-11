@@ -220,11 +220,11 @@
           <div class="form__field form__field--full"><label for="Place"><span class="field__label" data-i18n="form.place">活動地點</span><span class="field__optional" data-i18n="form.optional"> (選填)</span></label><input type="text" id="Place" name="Place" maxlength="100" aria-describedby="Place-error"><p class="field__error" id="Place-error" hidden></p></div>
           <div class="form__field form__field--full"><label for="Message"><span class="field__label" data-i18n="form.message">需求說明</span></label><textarea id="Message" name="Message" rows="5" maxlength="1000" required aria-required="true" aria-describedby="Message-error"></textarea><p class="field__error" id="Message-error" hidden></p></div>
           <div class="sr-only" aria-hidden="true"><label for="Website" data-i18n="form.hp">請勿填寫</label><input type="text" id="Website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
-          <p class="form__privacy" data-i18n="form.privacy">您填寫的資料僅用於本次邀演聯繫與報價，結案後保存 12 個月即刪除。</p>
+          <div class="form__field form__field--full form__consent"><label for="Consent"><input type="checkbox" id="Consent" required aria-required="true" aria-describedby="Consent-error"> <span data-i18n-html="form.consent">我已閱讀並同意<a href="privacy.html" target="_blank" rel="noopener">隱私權政策</a></span></label><p class="form__privacy" data-i18n="form.privacy">您填寫的資料僅用於本次邀演聯繫與報價，結案後保存 12 個月即刪除。</p><p class="field__error" id="Consent-error" hidden></p></div>
           <button class="el-btn form__submit" type="submit"><span data-i18n="form.submit">送出</span></button>
         </form>
         <div class="confirmationMessage" id="confirmation" role="group" tabindex="-1" aria-labelledby="confirmationMessage-heading" hidden>
-          <h2 class="confirmationMessage__heading" id="confirmationMessage-heading" tabindex="0" data-i18n="form.done">已收到你的需求。我們會盡快用電話或 LINE 聯絡你，報價前會先確認日期、地點和陣容。</h2>
+          <h2 class="confirmationMessage__heading" id="confirmationMessage-heading" tabindex="0" data-i18n="form.done">已收到你的需求。我們會盡快依你留下的聯絡方式聯絡你，報價前會先確認日期、地點和陣容。</h2>
         </div>
       </div>
   </div>
@@ -245,7 +245,7 @@
           <li><a href="tel:0981142292"><span data-i18n="footer.xiaopi">0981-142-292（小屁）</span></a></li><li><a href="tel:0930311370"><span data-i18n="footer.agou">0930-311-370（阿狗）</span></a></li></ul></nav>
       </div>
       <nav data-i18n-attr="aria-label:footer.site"><p class="footer__head" data-i18n="footer.site">網站</p><ul>
-        <li><a href="index.html" data-i18n="nav.home">首頁</a></li><li><a href="works.html" data-i18n="nav.works">作品</a></li><li><a href="index.html#industries" data-i18n="nav.industries">服務對象</a></li><li><a href="index.html#contact" data-i18n="nav.collab">合作邀約</a></li></ul></nav>
+        <li><a href="index.html" data-i18n="nav.home">首頁</a></li><li><a href="works.html" data-i18n="nav.works">作品</a></li><li><a href="index.html#industries" data-i18n="nav.industries">服務對象</a></li><li><a href="index.html#contact" data-i18n="nav.collab">合作邀約</a></li><li><a href="privacy.html" data-i18n="nav.privacy">隱私權政策</a></li></ul></nav>
       <div id="industries"><p class="footer__head" data-i18n="ind.title">服務對象</p><ul class="footer__services"><li><span data-i18n="ind.temple">宮廟慶典</span></li><li><span data-i18n="ind.parade">遶境進香</span></li><li><span data-i18n="ind.corp">企業商演</span></li><li><span data-i18n="ind.opening">開幕剪綵</span></li><li><span data-i18n="ind.banquet">尾牙春酒</span></li><li><span data-i18n="ind.mall">百貨節慶</span></li><li><span data-i18n="ind.private">私人活動</span></li></ul></div>
       <div><p class="footer__head" data-i18n="footer.partners">合作單位</p><ul class="footer__partners"><li>艋舺將軍廟</li><li>板橋慈后宮</li><li>板橋朝天宮</li><li>板橋鎮發宮</li><li>板橋母儀宮</li><li>台北建安宮</li><li>台北震威堂</li><li>板橋北天宮</li><li>板橋龍天宮</li><li>Dior 台灣總公司</li><li>新光三越信義新天地</li><li>高雄草衙道</li><li>美福關係企業</li><li>武商集團</li></ul></div>
     </div>

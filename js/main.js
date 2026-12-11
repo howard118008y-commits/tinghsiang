@@ -38,7 +38,8 @@
       'form.title1': '告訴我們你的活動，', 'form.title2': '我們幫你排好陣容。',
       'form.name': '姓名', 'form.contact': '電話或 LINE ID', 'form.org': '單位名稱（公司或宮廟）', 'form.date': '活動日期', 'form.place': '活動地點', 'form.message': '需求說明',
       'form.optional': ' (選填)', 'form.submit': '送出', 'form.problem': '請修正以下問題',
-      'form.done': '已收到你的需求。我們會盡快用電話或 LINE 聯絡你，報價前會先確認日期、地點和陣容。',
+      'form.done': '已收到你的需求。我們會盡快依你留下的聯絡方式聯絡你，報價前會先確認日期、地點和陣容。',
+      'form.consent': '我已閱讀並同意<a href="privacy.html" target="_blank" rel="noopener">隱私權政策</a>', 'err.consent': '請勾選同意隱私權政策', 'nav.privacy': '隱私權政策',
       'form.hp': '請勿填寫', 'form.sending': '送出中…', 'form.privacy': '您填寫的資料僅用於本次邀演聯繫與報價，結案後保存 12 個月即刪除。',
       'form.fail': '送出失敗，請直接來電：', 'form.busy': '送出太頻繁，請稍後再試或直接來電：',
       'err.required': '請填寫「{label}」', 'err.max': '「{label}」最多 {max} 個字',
@@ -88,7 +89,8 @@
       'form.title1': 'Tell us about your event.', 'form.title2': "We'll line up the troupe.",
       'form.name': 'Name', 'form.contact': 'Phone or LINE ID', 'form.org': 'Organization (company or temple)', 'form.date': 'Event date', 'form.place': 'Venue', 'form.message': 'Message',
       'form.optional': ' (optional)', 'form.submit': 'Submit', 'form.problem': "There's a problem",
-      'form.done': "Thank you. We have your request and will contact you by phone or LINE soon. Before quoting, we'll confirm the date, venue and lineup.",
+      'form.done': "Thank you. We have your request and will contact you soon using the contact details you left. Before quoting, we'll confirm the date, venue and lineup.",
+      'form.consent': 'I have read and agree to the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>', 'err.consent': 'Please agree to the Privacy Policy', 'nav.privacy': 'Privacy Policy',
       'form.hp': 'Do not fill this in', 'form.sending': 'Sending…', 'form.privacy': 'Your details are used only to contact you about this booking and quote, and are deleted 12 months after the case closes.',
       'form.fail': 'Sending failed. Please call us: ', 'form.busy': 'Too many requests. Please try again later or call us: ',
       'err.required': 'The field {label} is required', 'err.max': 'The field {label} must be at most {max} characters',
@@ -313,6 +315,8 @@
         else if (v.length > r.max) msg = t('err.max', { label: label, max: r.max });
         if (msg) errors.push({ id: r.id, msg: msg });
       });
+      var consent = document.getElementById('Consent');
+      if (consent && !consent.checked) errors.push({ id: 'Consent', msg: t('err.consent') });
       errors.forEach(function (e) {
         var input = document.getElementById(e.id), err = document.getElementById(e.id + '-error');
         input.setAttribute('aria-invalid', 'true'); err.textContent = e.msg; err.hidden = false;
