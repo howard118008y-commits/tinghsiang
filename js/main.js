@@ -212,7 +212,7 @@
     var DELAY = +root.getAttribute('data-delay') || 4000, FADE = +root.getAttribute('data-speed') || 1000;
     var hasVideo = root.hasAttribute('data-video');
     var mobile = window.matchMedia('(max-width: 599px)');
-    var cur = -1, timer = 0, paused = reduceMotion.matches, visible = true, hover = false, leaveTimer = 0;
+    var cur = -1, timer = 0, paused = false, visible = true, /* Sir 12-12：進站一律自動播（含 iPhone「減少動態效果」），要停按暫停鈕 */ hover = false, leaveTimer = 0;
     var pauseBtn = $('.carousel__pause', root), thumbs = $$('[data-slide]', root);
 
     function setSources(slide) {
@@ -231,7 +231,7 @@
       if (!hasVideo) return;
       slides.forEach(function (sl, i) {
         var v = $('video', sl); if (!v) return;
-        if (i === cur && !paused && visible && !reduceMotion.matches && !document.hidden) {
+        if (i === cur && !paused && visible && !document.hidden) {
           setSources(sl);
           var p = v.play(); if (p && p.catch) p.catch(function () { /* 自動播放被擋時顯示 poster */ });
         } else if (i === cur) { v.pause(); }
