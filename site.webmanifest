@@ -1,0 +1,12 @@
+{
+  "name": "翔鼎龍獅戰鼓團",
+  "short_name": "翔鼎",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#140B0B",
+  "theme_color": "#140B0B",
+  "icons": [
+    { "src": "/assets/img/logo/logo-square-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/img/logo/logo-square-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
