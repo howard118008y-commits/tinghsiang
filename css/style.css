@@ -320,6 +320,11 @@ html.story-open{overflow:hidden}
 .band{max-width:calc(820px + 2 * var(--gutter));margin:0 auto;padding-inline:var(--gutter);color:var(--light)}
 .band__intro{text-align:center;margin-bottom:44px}
 .band__lead{margin:20px 0 0;font-size:20px;font-weight:300;line-height:1.7;color:var(--text-muted)}
+/* 邀演四步驟（價格依場合報價；團方問卷填回後再加 FAQ） */
+.band__steps{list-style:none;margin:28px auto 0;padding:0;display:grid;grid-template-columns:auto;width:max-content;max-width:100%;gap:12px;text-align:left}
+.band__steps li{display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.5;color:var(--text-muted)}
+.band__step-n{flex:none;display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--accent-gold);border-radius:50%;font-family:var(--font-sans);font-size:14px;color:var(--accent-gold)}
+@media (min-width:960px){.band__steps{grid-template-columns:repeat(4,auto);gap:24px}.band__steps li{white-space:nowrap}}
 .form-containerV2{width:100%;margin:0;padding:0;text-align:left}
 .form-horizontal{display:grid;grid-template-columns:1fr;column-gap:24px}
 @media (min-width:768px){.form-horizontal{grid-template-columns:1fr 1fr}.form__field--full,.errorSummary,.form__submit{grid-column:1/-1}}
