@@ -611,7 +611,7 @@ html[lang] .intro__title{font-weight:500}
 /* 區標字重 700 → 600，往水舞間細體靠（hero 大字維持 700） */
 html[lang] :is(.section__title,.news__title,.band__title,.works__title){font-weight:600}
 /* 相簿磚：實心金 → 暗底金框，主色只留給筆刷鈕 */
-.statement__album{background:var(--color-grey);color:var(--light);box-shadow:inset 0 0 0 1px rgba(230,192,104,.5)}
+.statement__album{background:var(--color-grey);color:var(--light)}
 .statement__album .eyebrow{color:var(--accent-gold)}
 html[lang] .statement__album .statement__cta-title{color:var(--gold-light)}
 .statement__album .arrow-link::after{background-color:var(--accent-gold)}
@@ -687,7 +687,7 @@ html[lang] .statement__album .statement__cta-title{color:var(--gold-light)}
 .hero .carousel__prev:hover,.hero .carousel__next:hover{border-color:var(--accent-gold)}
 @media (min-width:600px){.hero .carousel__prev,.hero .carousel__next{width:56px;height:56px}.hero .carousel__prev svg,.hero .carousel__next svg{width:11px;height:22px}}
 .stories__nav{border-color:rgba(230,192,104,.55);background:rgba(20,11,11,.5)}
-.story-card video{transform:scale(1.08);filter:saturate(.84) contrast(1.06) brightness(.86) sepia(.08)}
+.story-card video{transform:scale(1.08);filter:saturate(.72) contrast(1.12) brightness(.8) sepia(.18)}
 .story-card::after{z-index:1;background:linear-gradient(rgba(20,11,11,.35),rgba(20,11,11,0) 24%,rgba(20,11,11,0) 38%,rgba(20,11,11,.62) 72%,rgba(20,11,11,.95))}
 .story-card::before{content:"";position:absolute;left:14px;bottom:14px;z-index:2;width:48px;height:48px;border:1px solid rgba(230,192,104,.85);border-radius:50%;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 12'%3E%3Cpath d='M1 1l8 5-8 5z' fill='%23E6C068'/%3E%3C/svg%3E") 54% 50%/12px 14px no-repeat rgba(20,11,11,.55);transition:border-color .3s ease}
 .story-card:hover::before{border-color:var(--accent-gold)}
@@ -705,7 +705,7 @@ html[lang] .statement__album .statement__cta-title{color:var(--gold-light)}
 @media (hover:hover){.statement__stage .carousel__prev,.statement__stage .carousel__next{opacity:0;transition:opacity .3s ease}.statement__stage:hover .carousel__prev,.statement__stage:hover .carousel__next,.statement__stage:focus-within .carousel__prev,.statement__stage:focus-within .carousel__next{opacity:1}}
 @media (max-width:767px){.band__intro{grid-template-columns:auto auto minmax(0,1fr);text-align:left}.band__intro>.band__title{grid-column:1}.band__intro>.eyebrow{grid-column:2}.band__steps{margin-left:0}}
 /* ---------- v20 第 10 輪：intro 雙欄、限時動態出血、元件收斂 ---------- */
-@media (min-width:1024px){.intro .container{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);column-gap:72px;align-items:end}.intro__sur{grid-column:1;grid-row:1}.intro__title{grid-column:1;grid-row:2}.intro__lead{grid-column:2;grid-row:2;margin:0}}
+@media (min-width:1024px){.intro .container{display:grid;grid-template-columns:fit-content(50%) minmax(0,440px);column-gap:clamp(64px,7vw,112px);align-items:end}.intro__sur{grid-column:1;grid-row:1}.intro__title{grid-column:1;grid-row:2}.intro__lead{grid-column:2;grid-row:2;margin:0}}
 .stories__wrap{margin-right:calc(-1 * var(--gutter))}
 .hero .carousel__prev,.hero .carousel__next{color:var(--accent-gold);border-color:rgba(230,192,104,.8);background:rgba(20,11,11,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 @media (min-width:768px){.news__list .news-card__body{min-height:196px}.post-item__title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.main:has(.band-wrap)~.footer .to-top{top:28px}.to-top{right:max(var(--gutter),calc((100% - var(--wrap)) / 2))}}
@@ -720,13 +720,10 @@ html[lang] .statement__album .statement__cta-title{color:var(--gold-light)}
 .form__field input[type=date]{height:calc(1.6em + 26px)}
 .form__consent input[type=checkbox]{border-radius:0}
 .btn--line{background-position:left bottom;background-size:100% 1px}
-/* ---------- v20 第 13 輪：相簿條兩卡同框、需求欄不留拖拉角 ---------- */
-.statement__stage{border:1px solid rgba(230,192,104,.5)}
-@media (min-width:768px){.statement__stage{border-left:0}}
-@media (max-width:767px){.statement__stage{border-top:0}}
+/* ---------- v20 第 13 輪：需求欄不留拖拉角 ---------- */
 .form__field textarea{resize:none}
 /* ---------- v20 第 14 輪：hero 文字移到右三分之一（主體留中間）、最新出陣兩欄對位、日期空值提示灰、限時動態鈕同 hero ---------- */
-@media (min-width:1024px){.hero{--cr:calc(clamp(12px,3vw,48px) + 88px);--cw:min(460px,34vw)}.hero__card{left:auto;right:var(--cr);width:var(--cw)}.hero__thumbs{left:calc(100% - var(--cr) - var(--cw))}.hero__slide::before{background:radial-gradient(ellipse 40% 62% at 76% 56%,rgba(20,11,11,.82),rgba(20,11,11,.32) 58%,rgba(20,11,11,0) 82%),linear-gradient(180deg,rgba(20,11,11,.8) 0,rgba(20,11,11,.35) 26%,rgba(20,11,11,0) 50%),radial-gradient(ellipse 80% 95% at 40% 52%,rgba(20,11,11,0) 46%,rgba(20,11,11,.62) 100%)}}
+@media (min-width:1024px){.hero{--cr:calc(clamp(12px,3vw,48px) + 88px);--cw:min(400px,30vw)}.hero__card{left:auto;right:var(--cr);width:var(--cw)}.hero__thumbs{left:calc(100% - var(--cr) - var(--cw))}.hero__slide::before{mix-blend-mode:multiply;background:radial-gradient(ellipse 34% 52% at 74% 54%,rgba(20,11,11,.72),rgba(20,11,11,0) 100%),radial-gradient(ellipse 78% 92% at 46% 54%,rgba(20,11,11,0) 38%,rgba(20,11,11,.78) 100%),linear-gradient(180deg,rgba(20,11,11,.3) 0,rgba(20,11,11,0) 22%,rgba(20,11,11,0) 58%,#140B0B 100%),linear-gradient(rgba(150,96,66,.42),rgba(150,96,66,.42))}.hero__slide video{filter:saturate(.95) contrast(1.14) brightness(.86) sepia(.08)}}
 @media (min-width:768px){.news__list>li:first-child .news-card__title{line-height:30px}}
 .form__field input[type=date].is-empty::-webkit-datetime-edit{color:rgba(248,243,233,.45)}
 .stories__nav{color:var(--accent-gold);border-color:rgba(230,192,104,.8);background:rgba(20,11,11,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -750,20 +747,26 @@ html[lang="zh-Hant"] .band__lead{word-spacing:-.25em}
 .tiles::before{-webkit-mask-position:820px 0;mask-position:820px 0}
 .band-wrap::after{-webkit-mask-position:540px 0;mask-position:540px 0}
 @media (min-width:768px){.footer .to-top,.main:has(.band-wrap)~.footer .to-top{top:auto;bottom:52px}}
-/* ---------- v20 第 18 輪：撕紙語彙延伸到照片下緣（--edge-down＝上實下毛）；作品卡標題不再預留兩行 ---------- */
-:root{--edge-down:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cfilter id='e' x='0' y='-50%25' width='100%25' height='200%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.09' numOctaves='3' seed='6' stitchTiles='stitch'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='22' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Crect x='-20' y='-20' width='1240' height='40' filter='url%28%23e%29'/%3E%3C/svg%3E")}
-.news-card img{-webkit-mask:linear-gradient(180deg,rgba(0,0,0,.68) 0,#000 38%) top/100% calc(100% - 13px) no-repeat,var(--edge-down) bottom/700px 14px repeat-x;mask:linear-gradient(180deg,rgba(0,0,0,.68) 0,#000 38%) top/100% calc(100% - 13px) no-repeat,var(--edge-down) bottom/700px 14px repeat-x}
-.post-item__media{-webkit-mask:linear-gradient(180deg,rgba(0,0,0,.68) 0,#000 38%) top/100% calc(100% - 13px) no-repeat,var(--edge-down) bottom/700px 14px repeat-x;mask:linear-gradient(180deg,rgba(0,0,0,.68) 0,#000 38%) top/100% calc(100% - 13px) no-repeat,var(--edge-down) bottom/700px 14px repeat-x}
-.post-item__media img{-webkit-mask:none;mask:none}
-.tile{-webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 13px) no-repeat,var(--edge-down) bottom/700px 14px repeat-x;mask:linear-gradient(#000,#000) top/100% calc(100% - 13px) no-repeat,var(--edge-down) bottom/700px 14px repeat-x}
+/* ---------- v20 第 18 輪：作品卡標題不再預留兩行 ---------- */
 @media (min-width:768px){.post-item__title{min-height:0}}
-/* ---------- v20 第 19 輪：手機 hero 影片滿版、文字疊在底部漸層上；限時動態同撕紙邊；頁尾標語降一級；手機回頂條移到最底 ---------- */
+/* ---------- v20 第 19 輪：手機 hero 影片滿版、文字疊在底部漸層上；頁尾標語降一級；手機回頂條移到最底 ---------- */
 @media (max-width:767px){.hero__slide video{height:100%}.hero__slide::after{height:auto;inset:0;background:linear-gradient(180deg,rgba(20,11,11,.85) 0,rgba(20,11,11,.4) 96px,rgba(20,11,11,0) 26%),linear-gradient(0deg,var(--color-grey) 0,rgba(42,31,31,.9) 40%,rgba(42,31,31,.45) 56%,rgba(42,31,31,0) 70%)}.hero__card{background:transparent}.footer{display:flex;flex-direction:column}.footer>.to-top{order:1}}
-.story-card{-webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 13px) no-repeat,var(--edge-down) bottom/700px 14px repeat-x;mask:linear-gradient(#000,#000) top/100% calc(100% - 13px) no-repeat,var(--edge-down) bottom/700px 14px repeat-x}
 .story-card::before{bottom:20px;background-size:14px 17px}
 html[lang] .footer__tagline{font-size:clamp(24px,2.7vw,40px)}
-.tile:focus-visible,.story-card:focus-visible{-webkit-mask:none;mask:none}
-/* ---------- v20 第 20 輪：作品卡資訊列貼齊卡底（同列對齊、單行標題不再一律預留空白）；手機 hero 箭頭移到影片底緣；陣容區底距補齊 ---------- */
+/* ---------- v20 第 20 輪：作品卡資訊列貼齊卡底（同列對齊、單行標題不再一律預留空白）；手機 hero 左右鍵收掉（頭像可切換）；陣容區底距補齊 ---------- */
 @media (min-width:768px){.post-item__labels{flex:1}.post-item__meta{margin-top:auto}}
-@media (max-width:767px){.hero .carousel__prev,.hero .carousel__next{top:auto;bottom:6px;transform:none}.hero .carousel__prev{left:auto;right:64px}.hero .carousel__next{right:12px}}
+@media (max-width:767px){.hero .carousel__prev,.hero .carousel__next{display:none}}
 .tiles{padding-bottom:calc(var(--sec-pad) + 24px)}
+/* ---------- v20 第 21 輪：intro 標題放大、說明掛金線貼著標題；最新出陣資訊靠左一組；（選填）降一級；手機相簿鈕補到 44px ---------- */
+@media (min-width:1024px){html[lang] .intro__title{font-size:clamp(34px,3.3vw,48px)}html[lang="zh-Hant"] .intro .container{grid-template-columns:min-content minmax(0,440px)}.intro__lead{padding-left:28px;border-left:1px solid rgba(230,192,104,.4)}}
+.news-card__tags,.post-item__cat{margin-left:0;text-align:left}
+.news-card__tags::before,.post-item__cat::before{content:"·";margin-right:12px;color:var(--text-muted)}
+.form__field .field__optional{font-size:.86em;color:rgba(248,243,233,.5)}
+@media (max-width:767px){.statement__stage .carousel__btn{width:44px;height:44px}}
+@media (min-width:768px){.news{padding-bottom:24px}}
+/* ---------- v22 第 22 輪：hero 暖褐劇場光（multiply）；桌機 hero 箭頭 hover 才出現；最新出陣三欄等寬（原圖 768px 不再放大裁地板）；邀演區上緣補撕紙邊；限時動態右緣漸隱 ---------- */
+@media (hover:hover) and (min-width:1024px){.hero .carousel__prev,.hero .carousel__next{opacity:0;transition:opacity .3s ease}.hero:hover .carousel__prev,.hero:hover .carousel__next,.hero .carousel__prev:focus-visible,.hero .carousel__next:focus-visible{opacity:1}}
+@media (min-width:1024px){.news__list{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto}.news__list>li:first-child{grid-row:auto}.news__list>li:first-child .news-card img{flex:none;height:auto;aspect-ratio:3/2}.news__list>li:first-child .news-card__title{font-size:21px;line-height:30.45px}.news__list .news-card__body{min-height:0}}
+.band-wrap::before{content:"";position:absolute;left:0;right:0;top:-1px;height:30px;z-index:1;pointer-events:none;background:var(--color-grey);-webkit-mask:var(--edge) 180px 0/1200px 100% repeat-x;mask:var(--edge) 180px 0/1200px 100% repeat-x;transform:scaleY(-1)}
+@media (min-width:768px){.stories__row{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 180px),rgba(0,0,0,.15));mask:linear-gradient(90deg,#000 calc(100% - 180px),rgba(0,0,0,.15))}}
+.stories__wrap:has(.stories__nav--next[hidden]) .stories__row{-webkit-mask:none;mask:none}
