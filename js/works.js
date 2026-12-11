@@ -81,16 +81,16 @@
   function card(a) {
     var cats = a.types.filter(function (v) { return v !== '其他'; });
     if (a.occasion !== '其他') cats.push(a.occasion);
-    var cat = (cats.length ? cats : ['其他']).map(label).join(TH.getLang() === 'en' ? ', ' : '、');
+    var cat = (cats.length ? cats : ['其他']).map(label).join(' / ');
     var date = a.dateApprox ? String(a.year) : a.date.replace(/-/g, '.');
     var photos = t('works.photos', { n: a.count }) + (a.albums > 1 ? ' · ' + t('works.albums', { n: a.albums }) : '');
-    // 卡片：圖 → 標題 → 一行要點（類別、日期、張數）→ 金色條形按鈕
+    // 卡片：圖 → 標題 → 日期／類別（靠右）→ 客戶 · 張數 → 長箭頭連結；排法與首頁「最新出陣」卡相同
     return '<a class="post-item" href="' + esc(a.url) + '" target="_blank" rel="noopener">' +
       '<div class="post-item__media"><img src="' + esc(a.cover) + '" alt="" width="640" height="640" loading="lazy" decoding="async"></div>' +
       '<div class="post-item__content"><div class="post-item__labels"><h2 class="post-item__title">' + esc(a.title) + '</h2>' +
-      '<p class="post-item__meta"><span class="post-item__cat">' + esc(cat) + '</span>' +
-      '<span class="post-item__date">' + esc(date) + ' · ' + esc(photos) + '</span>' +
-      (a.client ? '<span class="post-item__by">' + esc(t('works.by', { c: a.client })) + '</span>' : '') + '</p></div>' +
+      '<p class="post-item__meta"><span class="post-item__date">' + esc(date) + '</span>' +
+      '<span class="post-item__cat">' + esc(cat) + '</span>' +
+      '<span class="post-item__by">' + esc((a.client ? t('works.by', { c: a.client }) + ' · ' : '') + photos) + '</span></p></div>' +
       '<span class="post-item__cta">' + esc(t('works.view')) + '</span></div></a>';
   }
   function render(focusFrom) {

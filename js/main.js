@@ -31,13 +31,13 @@
       'h1': '<span class="nw accent">醒獅、巨龍、戰鼓——</span><span class="nw">宮廟遶境、企業商演、</span><span class="nw">開幕慶典的龍獅戰鼓團</span>',
       'statement.title': '<span class="nw">200 多本出陣相簿，</span><span class="nw">從 2014 年記到今天</span>',
       'statement.cta': '看歷年作品',
-      'mosaic.title': '歷年作品', 'mosaic.desc': '從宮廟遶境到百貨週年慶，每一場出陣都有相簿留下。', 'mosaic.cta': '看全部作品', 'mosaic.by': '翔鼎 x',
+      'mosaic.cta': '看全部作品', 'mosaic.by': '翔鼎 ×',
       'tag.dragon': '巨龍', 'tag.lion': '醒獅', 'tag.drum': '戰鼓',
       'ind.title': '服務對象',
       'ind.temple': '宮廟慶典', 'ind.parade': '遶境進香', 'ind.corp': '企業商演', 'ind.opening': '開幕剪綵', 'ind.banquet': '尾牙春酒', 'ind.mall': '百貨節慶', 'ind.private': '私人活動',
       'form.title1': '告訴我們你的活動，', 'form.title2': '我們幫你排好陣容。',
       'form.name': '姓名', 'form.contact': '電話或 LINE ID', 'form.org': '單位名稱（公司或宮廟）', 'form.date': '活動日期', 'form.place': '活動地點', 'form.message': '需求說明',
-      'form.optional': ' (選填)', 'form.submit': '送出', 'form.problem': '請修正以下問題',
+      'form.optional': '（選填）', 'form.submit': '送出', 'form.problem': '請修正以下問題',
       'form.done': '已收到你的需求。我們會盡快依你留下的聯絡方式聯絡你，報價前會先確認日期、地點和陣容。',
       'steps.label': '邀演流程', 'steps.1': '填寫下方表單', 'steps.2': '確認日期、地點、陣容', 'steps.3': '依場合與編制報價', 'steps.4': '出陣演出',
       'form.consent': '我已閱讀並同意<a href="privacy.html" target="_blank" rel="noopener">隱私權政策</a>', 'err.consent': '請勾選同意隱私權政策', 'nav.privacy': '隱私權政策',
@@ -46,11 +46,11 @@
       'err.required': '請填寫「{label}」', 'err.max': '「{label}」最多 {max} 個字',
       'news.title': '最新出陣', 'news.more': '看相簿', 'news.pre': '共', 'news.suf': '張照片', 'tag.other': '其他',
       'band.title': '邀演洽詢',
-      'foot.tag': '<span class="nw">醒獅、巨龍、戰鼓——</span><span class="nw">宮廟遶境、企業商演、</span><span class="nw">開幕慶典</span>', 'foot.cta': '邀演洽詢', 'footer.partners': '合作單位',
+      'foot.tag': '<span class="nw accent">醒獅、巨龍、戰鼓——</span><span class="nw">宮廟遶境、企業商演、</span><span class="nw">開幕慶典</span>', 'foot.cta': '邀演洽詢', 'footer.partners': '合作單位',
       'footer.site': '網站', 'footer.phone': '洽詢電話', 'footer.social': '社群',
       'footer.xiaopi': '0981-142-292（小屁）', 'footer.agou': '0930-311-370（阿狗）',
       'footer.copy': '© {year} 翔鼎藝研坊 龍獅戰鼓團',
-      'eb.ig': 'INSTAGRAM', 'stories.title': '<span class="nw">限時動態</span>', 'stories.label': '限時動態',
+      'eb.ig': '貳', 'stories.title': '<span class="nw">限時動態</span>', 'stories.label': '限時動態',
       'stories.lead': '取自翔鼎 Instagram 的貼文影片，點開全螢幕播放，每支都附原文連結。', 'stories.follow': '追蹤 @ting_hsiang',
       'stories.src': '在 Instagram 看原文', 'stories.open': '播放 {d} 的影片', 'stories.dialog': '限時動態播放器',
       'stories.close': '關閉', 'stories.prev': '上一支', 'stories.next': '下一支', 'stories.unmute': '開啟聲音', 'stories.mute': '關閉聲音',
@@ -58,12 +58,12 @@
       'works.title': '歷年作品', 'works.desc': '翔鼎從 2014 年至今的出陣相簿，點進去會開啟 Facebook 相簿。',
       'works.filters': '篩選', 'works.search': '搜尋', 'works.empty': '沒有符合的作品，換個條件看看。', 'works.searchHint': '標題或客戶',
       'works.type': '類型', 'works.occasion': '場合', 'works.year': '年份', 'works.all': '全部',
-      'works.photos': '共 {n} 張照片', 'works.albums': '{n} 本相簿', 'works.by': '翔鼎 x {c}',
+      'works.photos': '共 {n} 張照片', 'works.albums': '{n} 本相簿', 'works.by': '翔鼎 × {c}',
       'works.more': '載入更多', 'works.view': '看相簿', 'works.count': '共 {n} 件作品',
       'opt.dragon': '巨龍', 'opt.lion': '醒獅', 'opt.drum': '戰鼓', 'opt.other': '其他', 'opt.temple': '宮廟', 'opt.corp': '企業',
       'hero.works': '看作品', 'hero.thumbs': '選擇演出類型', 'totop': '回頂端',
       'intro.lead': '醒獅、巨龍、戰鼓整團出陣，宮廟遶境、企業商演、開幕慶典、尾牙春酒，全台都能出陣。',
-      'eb.albums': 'ALBUMS', 'eb.works': 'SINCE 2014', 'eb.lineup': 'LION · DRAGON · DRUMS', 'eb.news': 'ON STAGE', 'eb.booking': 'BOOKING'
+      'eb.albums': '相簿', 'eb.lineup': '參', 'eb.news': '壹', 'eb.booking': '肆', 'eb.brand': '翔鼎'
     },
     en: {
       'title.home': 'Ting Hsiang Lion, Dragon & Drum Troupe | Book a Performance',
@@ -83,7 +83,7 @@
       'h1': '<span class="accent">Lion dance, dragon dance and drums</span>: a troupe for temple parades, corporate shows and grand openings',
       'statement.title': '200+ photo albums, kept since 2014',
       'statement.cta': 'See our work',
-      'mosaic.title': 'Our Work', 'mosaic.desc': 'From temple parades to department-store anniversaries, every performance is kept in an album.', 'mosaic.cta': 'View all work', 'mosaic.by': 'Ting Hsiang x',
+      'mosaic.cta': 'View all work', 'mosaic.by': 'Ting Hsiang ×',
       'tag.dragon': 'Dragon', 'tag.lion': 'Lion', 'tag.drum': 'Drums',
       'ind.title': 'Who we serve',
       'ind.temple': 'Temple festivals', 'ind.parade': 'Parades & pilgrimages', 'ind.corp': 'Corporate shows', 'ind.opening': 'Grand openings', 'ind.banquet': 'Year-end banquets', 'ind.mall': 'Mall festivals', 'ind.private': 'Private events',
@@ -98,11 +98,11 @@
       'err.required': 'The field {label} is required', 'err.max': 'The field {label} must be at most {max} characters',
       'news.title': 'Latest Performances', 'news.more': 'View album', 'news.pre': ' ', 'news.suf': 'photos', 'tag.other': 'Other',
       'band.title': 'Book Us',
-      'foot.tag': 'Lion dance, dragon dance and drums for temple parades, corporate shows and grand openings', 'foot.cta': 'Book a performance', 'footer.partners': 'Partners',
+      'foot.tag': '<span class="accent">Lion dance, dragon dance and drums</span> for temple parades, corporate shows and grand openings', 'foot.cta': 'Book a performance', 'footer.partners': 'Partners',
       'footer.site': 'Site', 'footer.phone': 'Call us', 'footer.social': 'Social',
       'footer.xiaopi': '0981-142-292 (Xiaopi)', 'footer.agou': '0930-311-370 (Agou)',
       'footer.copy': '© {year} Ting Hsiang Art Studio. Lion, Dragon & Drum Troupe',
-      'eb.ig': 'INSTAGRAM', 'stories.title': '<span class="nw">Stories</span>', 'stories.label': 'Stories',
+      'eb.ig': '貳', 'stories.title': '<span class="nw">Stories</span>', 'stories.label': 'Stories',
       'stories.lead': 'Videos from the Ting Hsiang Instagram posts. Open one to play it full screen; each links back to the original post.', 'stories.follow': 'Follow @ting_hsiang',
       'stories.src': 'View on Instagram', 'stories.open': 'Play the video from {d}', 'stories.dialog': 'Stories player',
       'stories.close': 'Close', 'stories.prev': 'Previous video', 'stories.next': 'Next video', 'stories.unmute': 'Turn sound on', 'stories.mute': 'Turn sound off',
@@ -110,12 +110,12 @@
       'works.title': 'Our Work', 'works.desc': 'Performance albums from 2014 to today. Each card opens its Facebook album.',
       'works.filters': 'Filters', 'works.search': 'Search', 'works.empty': 'No matching work. Try different filters.', 'works.searchHint': 'Title or client',
       'works.type': 'Type', 'works.occasion': 'Occasion', 'works.year': 'Year', 'works.all': 'All',
-      'works.photos': '{n} photos', 'works.albums': '{n} albums', 'works.by': 'Ting Hsiang x {c}',
+      'works.photos': '{n} photos', 'works.albums': '{n} albums', 'works.by': 'Ting Hsiang × {c}',
       'works.more': 'Load more', 'works.view': 'View album', 'works.count': '{n} albums',
       'opt.dragon': 'Dragon', 'opt.lion': 'Lion', 'opt.drum': 'Drums', 'opt.other': 'Other', 'opt.temple': 'Temple', 'opt.corp': 'Corporate',
       'hero.works': 'See the work', 'hero.thumbs': 'Choose a performance', 'totop': 'Back to top',
       'intro.lead': 'Lion dance, dragon dance and war drums as one full troupe, for temple parades, corporate shows, grand openings and year-end banquets anywhere in Taiwan.',
-      'eb.albums': 'ALBUMS', 'eb.works': 'SINCE 2014', 'eb.lineup': 'LION · DRAGON · DRUMS', 'eb.news': 'ON STAGE', 'eb.booking': 'BOOKING'
+      'eb.albums': 'ALBUMS', 'eb.lineup': '參', 'eb.news': '壹', 'eb.booking': '肆', 'eb.brand': '翔鼎'
     }
   };
   var lang = 'zh';
@@ -297,6 +297,9 @@
   /* ---------------- inquiry form ---------------- */
   function initForm() {
     var form = $('#inquiry'); if (!form) return;
+    var date = $('#EventDate'); /* 日期欄空值時加 is-empty，讓「年/月/日」顯示成提示字灰 */
+    function markDate() { date.classList.toggle('is-empty', !date.value); }
+    if (date) { markDate(); date.addEventListener('input', markDate); date.addEventListener('change', markDate); }
     var summary = $('#error-summary'), list = $('.errorList', summary);
     var rules = [
       { id: 'Name', label: 'form.name', req: true, max: 50 },
@@ -408,7 +411,7 @@
     var map = [];
     function add(el, items) { if (el) map.push({ el: el, items: items }); }
     $$('.section-head, .news__head').forEach(function (el) { add(el, [el]); });
-    ['.works-row', '.tiles__row', '.news__list', '.statement__tiles'].forEach(function (sel) {
+    ['.tiles__row', '.news__list', '.statement__tiles'].forEach(function (sel) {
       $$(sel).forEach(function (g) { add(g, Array.prototype.slice.call(g.children)); });
     });
     map.forEach(function (m) { m.items.forEach(function (el, i) { el.classList.add('rv'); el.style.setProperty('--i', Math.min(i, 5)); }); });
