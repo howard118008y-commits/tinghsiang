@@ -774,3 +774,17 @@ html[lang] .footer__tagline{font-size:clamp(24px,2.7vw,40px)}
 @media (max-width:767px){.section-head>.eyebrow,.news__head>.eyebrow,.band__intro>.eyebrow,.works__head>.eyebrow{width:54px;height:54px;font-size:28px}.works__head>.eyebrow--brand{font-size:20px}}
 html[lang="zh-Hant"] .band__steps li:nth-child(n) .band__step-n::before{-webkit-mask:none;mask:none;border-radius:2px}
 .hero__card-line,.hero__card .btn--line{text-shadow:0 1px 3px rgba(0,0,0,.6),0 2px 18px rgba(0,0,0,.45)}
+/* ---------- v24 團名上檯面（12-14）：hero 固定顯示團名（收尾 logo 那張標題本身就是團名，疊字收起）；介紹區團名放大成標題級 ---------- */
+.hero__brand{position:absolute;z-index:3;left:var(--gutter);top:92px;margin:0;pointer-events:none;font-family:var(--tf);font-weight:700;line-height:1.2;color:#FBF6EC;text-shadow:0 1px 3px rgba(0,0,0,.7),0 2px 22px rgba(0,0,0,.6);transition:opacity .5s ease-out}
+.hero__brand-name,.hero__brand-sub{display:block;white-space:nowrap}
+.hero__brand-name{font-size:clamp(44px,13vw,56px);letter-spacing:.08em}
+.hero__brand-sub{margin-top:4px;font-size:clamp(22px,6.4vw,28px);letter-spacing:.2em}
+.hero__brand::before{content:"";position:absolute;z-index:-1;inset:-40px -80px;background:radial-gradient(closest-side,rgba(20,11,11,.42),rgba(20,11,11,0))}
+.hero__stage:has(.hero__slide--end.is-active) .hero__brand{opacity:0}
+html[lang] .hero__slide--end .hero__card-title{font-size:clamp(44px,4.4vw,64px);letter-spacing:.08em;white-space:nowrap}
+html[lang] .intro__sur{font-family:var(--tf);font-size:clamp(42px,12vw,52px);font-weight:700;line-height:1.2;letter-spacing:.08em;text-transform:none;white-space:nowrap}
+html[lang="en"] :is(.hero__brand-sub,.intro__sur){letter-spacing:.02em}
+html[lang="en"] .intro__sur{font-size:clamp(24px,7vw,48px)}html[lang="en"] .hero__brand-sub{font-size:clamp(17px,4.9vw,21px)}
+@media (min-width:768px){.hero__brand{left:50%;top:auto;bottom:calc(100% - max(150px,28%) + 22px)}.hero__brand-name,.hero__brand-sub{display:inline-block;vertical-align:baseline}.hero__brand-name{font-size:clamp(34px,3.4vw,50px)}.hero__brand-sub{margin:0 0 0 .4em;font-size:clamp(18px,1.8vw,26px);letter-spacing:.12em}html[lang="zh-Hant"] .intro__sur{font-size:clamp(48px,4.6vw,68px)}}
+@media (min-width:768px){html[lang="en"] .hero__brand-sub{display:block;margin:0;font-size:clamp(14px,1.25vw,18px)}}
+@media (min-width:1024px){.hero__brand{left:calc(100% - var(--cr) - var(--cw))}}
