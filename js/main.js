@@ -62,7 +62,7 @@
       'works.more': '載入更多', 'works.view': '看相簿', 'works.count': '共 {n} 件作品',
       'opt.dragon': '巨龍', 'opt.lion': '醒獅', 'opt.drum': '戰鼓', 'opt.other': '其他', 'opt.temple': '宮廟', 'opt.corp': '企業',
       'hero.works': '看作品', 'hero.thumbs': '選擇演出類型', 'totop': '回頂端',
-      'intro.lead': '醒獅、巨龍、戰鼓整團出陣，宮廟遶境、企業商演、開幕慶典、尾牙春酒，全台都能出陣。',
+      'intro.lead': '醒獅、<wbr>巨龍、<wbr>戰鼓整團出陣，<wbr>宮廟遶境、<wbr>企業商演、<wbr>開幕慶典、<wbr>尾牙春酒，<wbr>全台都能出陣。',
       'eb.albums': '相簿', 'eb.lineup': '參', 'eb.news': '壹', 'eb.booking': '肆', 'eb.brand': '翔鼎'
     },
     en: {
