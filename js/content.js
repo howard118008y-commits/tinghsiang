@@ -56,7 +56,7 @@
         return name && /^[\d\-\s+]+$/.test(num) && digits.length >= 8 && digits.length <= 15 ? { name: name, number: num } : null;
       }).filter(Boolean).slice(0, 3);
     }
-    var em = str(c.email, 80); if (/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(em)) out.email = em;
+    var em = str(c.email, 80); if (/^[^\s@<>"'?&=]+@[^\s@<>"']+\.[^\s@<>"']+$/.test(em)) out.email = em;
     out.address = str(c.address, 60);
     var r = c.registration && typeof c.registration === 'object' ? c.registration : {};
     out.name = str(r.name, 40); out.taxId = /^\d{8}$/.test(r.taxId) ? r.taxId : '';
@@ -213,7 +213,7 @@
   /* ---- 公告橫幅（index、works） ---- */
   var NOTICE_KEY = 'thc-notice-closed';
   function twToday() { return new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10); }   // 台灣日期
-  function applyNotice(n) {
+  function applyNotice(n, faq) {
     var header = document.querySelector('header.header');
     if (!n || !header || document.querySelector('.notice')) return;
     if (n.until && twToday() > n.until) return;                 // until 當天還在，隔天起不顯示
@@ -221,7 +221,7 @@
     var box = el('div', 'notice'); box.setAttribute('role', 'region'); box.setAttribute('data-i18n-attr', 'aria-label:notice.label');
     var inner = el('div', 'notice__inner'), msg;
     if (n.link) {
-      msg = el('a', 'notice__text', n.text); msg.href = n.link;
+      msg = el('a', 'notice__text', n.text); msg.href = n.link === '#faq' && !faq.length ? '#contact' : n.link; // 常見問題沒題目時不會有 #faq 區塊
       if (n.link.charAt(0) !== '#') { msg.target = '_blank'; msg.rel = 'noopener'; }
     } else msg = el('p', 'notice__text', n.text);
     var x = el('button', 'notice__close'); x.type = 'button'; x.setAttribute('data-i18n-attr', 'aria-label:notice.close');
@@ -275,7 +275,7 @@
     if (!site) return;
     try { applySocial(site.social); applyNews(site.events); } catch (e) { /* 維持現狀 */ }
     // 每一塊各自 try，某一塊壞了不影響其他塊
-    [function () { applyHero(site.hero); }, function () { applyContact(site.contact); }, function () { applyNotice(site.notice); }, function () { applyFaq(site.faq); }]
+    [function () { applyHero(site.hero); }, function () { applyContact(site.contact); }, function () { applyNotice(site.notice, site.faq); }, function () { applyFaq(site.faq); }]
       .forEach(function (f) { try { f(); } catch (e) { /* 維持現狀 */ } });
   });
 })();
