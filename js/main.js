@@ -44,6 +44,7 @@
       'form.hp': '請勿填寫', 'form.sending': '送出中…', 'form.privacy': '您填寫的資料僅用於本次邀演聯繫與報價，結案後保存 12 個月即刪除。',
       'form.fail': '送出失敗，請直接來電：', 'form.busy': '送出太頻繁，請稍後再試或直接來電：',
       'err.required': '請填寫「{label}」', 'err.max': '「{label}」最多 {max} 個字',
+      'news.video': '影片', 'works.video': '影片', 'works.open': '看活動', 'ev.close': '關閉', 'ev.prev': '上一張', 'ev.next': '下一張', 'ev.photos': '活動照片', 'ev.video': '活動影片',
       'news.title': '最新出陣', 'news.more': '看相簿', 'news.pre': '共', 'news.suf': '張照片', 'tag.other': '其他',
       'band.title': '邀演洽詢',
       'foot.tag': '<span class="nw accent">醒獅、巨龍、戰鼓——</span><span class="nw">宮廟遶境、企業商演、</span><span class="nw">開幕慶典</span>', 'foot.cta': '邀演洽詢', 'footer.partners': '合作單位',
@@ -96,6 +97,7 @@
       'form.hp': 'Do not fill this in', 'form.sending': 'Sending…', 'form.privacy': 'Your details are used only to contact you about this booking and quote, and are deleted 12 months after the case closes.',
       'form.fail': 'Sending failed. Please call us: ', 'form.busy': 'Too many requests. Please try again later or call us: ',
       'err.required': 'The field {label} is required', 'err.max': 'The field {label} must be at most {max} characters',
+      'news.video': 'Video', 'works.video': 'Video', 'works.open': 'View event', 'ev.close': 'Close', 'ev.prev': 'Previous photo', 'ev.next': 'Next photo', 'ev.photos': 'Event photos', 'ev.video': 'Event video',
       'news.title': 'Latest Performances', 'news.more': 'View album', 'news.pre': ' ', 'news.suf': 'photos', 'tag.other': 'Other',
       'band.title': 'Book Us',
       'foot.tag': '<span class="accent">Lion dance, dragon dance and drums</span> for temple parades, corporate shows and grand openings', 'foot.cta': 'Book a performance', 'footer.partners': 'Partners',
@@ -148,7 +150,7 @@
     var sel = $('#language-switcher'); if (sel) sel.value = lang;
     document.dispatchEvent(new CustomEvent('langchange', { detail: { lang: lang } }));
   }
-  window.TH = { t: t, getLang: function () { return lang; } };
+  window.TH = { t: t, getLang: function () { return lang; }, applyI18n: applyI18n, setLineId: function (id) { LINE_ID = id; } };
 
   /* ---------------- header ---------------- */
   function initHeader() {
