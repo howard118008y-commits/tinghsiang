@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T07:39:37+08:00",
+  "updatedAt": "2026-12-17T07:39:57+08:00",
   "social": {
     "facebook": "https://www.facebook.com/profile.php?id=100063819531287",
     "instagram": "https://www.instagram.com/ting_hsiang/",
@@ -49,7 +49,9 @@
     }
   ],
   "hero": {
-    "lion": null,
+    "lion": {
+      "base": "content/media/hero/lion-0aafb8"
+    },
     "dragon": null,
     "drum": null
   }
