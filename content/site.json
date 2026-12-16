@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T07:39:57+08:00",
+  "updatedAt": "2026-12-17T07:45:42+08:00",
   "social": {
     "facebook": "https://www.facebook.com/profile.php?id=100063819531287",
     "instagram": "https://www.instagram.com/ting_hsiang/",
@@ -13,12 +13,12 @@
   "contact": {
     "phones": [
       {
-        "name": "阿狗",
-        "number": "0930-311-370"
-      },
-      {
         "name": "小屁",
         "number": "0981-142-292"
+      },
+      {
+        "name": "阿狗",
+        "number": "0930-311-370"
       }
     ],
     "email": "",
@@ -29,29 +29,14 @@
     }
   },
   "notice": {
-    "text": "【測試】網站更新測試中，幾分鐘後移除",
-    "link": "#faq",
-    "until": "2026-12-17"
+    "text": "",
+    "link": "",
+    "until": ""
   },
-  "faq": [
-    {
-      "q": "【測試】這是測試題目",
-      "a": "幾分鐘後移除\n第二行"
-    }
-  ],
-  "stories": [
-    {
-      "id": "s20261217-a52a",
-      "date": "2026-12-17",
-      "src": "content/media/stories/s20261217-a52a.mp4",
-      "poster": "content/media/stories/s20261217-a52a.jpg",
-      "igUrl": ""
-    }
-  ],
+  "faq": [],
+  "stories": [],
   "hero": {
-    "lion": {
-      "base": "content/media/hero/lion-0aafb8"
-    },
+    "lion": null,
     "dragon": null,
     "drum": null
   }
