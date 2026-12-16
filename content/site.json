@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T07:39:31+08:00",
+  "updatedAt": "2026-12-17T07:39:37+08:00",
   "social": {
     "facebook": "https://www.facebook.com/profile.php?id=100063819531287",
     "instagram": "https://www.instagram.com/ting_hsiang/",
@@ -39,7 +39,15 @@
       "a": "幾分鐘後移除\n第二行"
     }
   ],
-  "stories": [],
+  "stories": [
+    {
+      "id": "s20261217-a52a",
+      "date": "2026-12-17",
+      "src": "content/media/stories/s20261217-a52a.mp4",
+      "poster": "content/media/stories/s20261217-a52a.jpg",
+      "igUrl": ""
+    }
+  ],
   "hero": {
     "lion": null,
     "dragon": null,
