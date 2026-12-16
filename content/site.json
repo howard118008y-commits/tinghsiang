@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T07:39:25+08:00",
+  "updatedAt": "2026-12-17T07:39:28+08:00",
   "social": {
     "facebook": "https://www.facebook.com/profile.php?id=100063819531287",
     "instagram": "https://www.instagram.com/ting_hsiang/",
@@ -29,9 +29,9 @@
     }
   },
   "notice": {
-    "text": "",
-    "link": "",
-    "until": ""
+    "text": "【測試】網站更新測試中，幾分鐘後移除",
+    "link": "#faq",
+    "until": "2026-12-17"
   },
   "faq": [],
   "stories": [],
