@@ -80,9 +80,11 @@
     var c = cards[i], src = c.dataset.src;
     var text = '@ting_hsiang · ' + c.dataset.date;
     srcEl.textContent = text;
-    igEl.href = IG + c.dataset.code + '/';
+    var manual = c.hasAttribute('data-manual'), ig = manual ? c.dataset.ig : IG + c.dataset.code + '/';   // 手動上傳的沒有 igUrl 就不放連結
+    igEl.hidden = !ig;
+    if (ig) igEl.href = ig; else igEl.removeAttribute('href');
     igEl.setAttribute('data-code', c.dataset.code);
-    vid.poster = bg.poster = src.replace(/\.mp4$/, '.jpg');
+    vid.poster = bg.poster = c.dataset.poster || src.replace(/\.mp4$/, '.jpg');
     vid.src = bg.src = src;
     paint(0);
     labelDialog();
@@ -127,12 +129,16 @@
       li.innerHTML = '<button type="button" class="story-card"><video preload="none" muted playsinline tabindex="-1" aria-hidden="true"></video>' +
         '<span class="story-card__top"><span class="ig-ring">' + logo + '</span><span class="story-card__src"></span></span></button>' +
         '<a class="story-item__link" target="_blank" rel="noopener"><span data-i18n="stories.src"></span> ↗</a>';
+      var link = li.querySelector('.story-item__link');
       var btn = li.firstChild, v = btn.firstChild;
       btn.dataset.src = s.src; btn.dataset.code = s.code; btn.dataset.date = s.date;
-      v.src = s.src; v.poster = s.src.replace(/\.mp4$/, '.jpg');
+      v.src = s.src; v.poster = s.poster || s.src.replace(/\.mp4$/, '.jpg');
       li.querySelector('.story-card__src').textContent = '@ting_hsiang · ' + s.date;
-      li.querySelector('.story-item__link').href = IG + s.code + '/';
-      li.querySelector('[data-i18n]').textContent = t('stories.src');
+      if (s.manual) {                       // 團長後台手動上傳：poster 用 site.json 給的，igUrl 有值才顯示原文連結
+        btn.setAttribute('data-manual', '1'); btn.dataset.ig = s.igUrl || ''; btn.dataset.poster = s.poster || '';
+        if (s.igUrl) link.href = s.igUrl; else link.parentNode.removeChild(link);
+      } else link.href = IG + s.code + '/';
+      var lab = li.querySelector('[data-i18n]'); if (lab) lab.textContent = t('stories.src');
       btn.addEventListener('click', function () { open(btn); });
       var older = Array.prototype.filter.call(row.querySelectorAll('.story-card'), function (c) { return c.dataset.date < s.date; })[0];
       row.insertBefore(li, older ? older.parentNode : null);
@@ -147,6 +153,16 @@
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { if (d && d.items) addCards(d.items); })
       .catch(function () { /* 沒有清單就只顯示寫死的 */ });
+  }
+
+  // 團長後台手動上傳的限時動態（content/site.json 的 stories）：本機測試也要能用，所以不受上面的 localhost 限制
+  if (window.THC && window.THC.ready) {
+    window.THC.ready.then(function (site) {
+      if (!site || !site.stories || !site.stories.length) return;
+      addCards(site.stories.map(function (x) {
+        return { code: x.id, src: x.src, poster: x.poster, date: x.date.replace(/-/g, '.'), igUrl: x.igUrl, manual: true };   // 日期格式跟卡片一致（YYYY.MM.DD）
+      }));
+    });
   }
 
   // 卡片列左右按鈕：一次捲過一整頁完整卡片；到頭或到尾就藏起該側按鈕

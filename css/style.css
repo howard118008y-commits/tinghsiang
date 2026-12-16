@@ -809,3 +809,29 @@ html[lang="en"] .intro__sur{font-size:clamp(24px,7vw,48px)}html[lang="en"] .hero
 .evm__text[hidden]{display:none}
 .evm :focus-visible{outline:2px solid var(--accent-gold);outline-offset:2px}
 @media (min-width:768px){.evm{padding:24px}.evm__panel{max-height:calc(100dvh - 48px)}}
+
+/* v22 團長後台內容：公告橫幅、常見問題、頁尾聯絡資訊 */
+.notice{position:absolute;left:0;right:0;top:64px;z-index:1000;background:var(--deep-red);color:var(--light);font-family:var(--font-sans);border-bottom:1px solid rgba(230,192,104,.35)}
+.notice__inner{display:flex;align-items:center;justify-content:center;gap:8px;max-width:var(--wrap);margin:0 auto;padding:4px calc(var(--gutter) - 8px) 4px var(--gutter)}
+.notice__text{flex:1 1 auto;min-width:0;margin:0;text-align:center;font-size:14px;line-height:1.5;letter-spacing:.04em;color:inherit;text-decoration:none;overflow-wrap:anywhere}
+a.notice__text{text-decoration:underline;text-decoration-color:rgba(230,192,104,.6);text-underline-offset:3px}
+a.notice__text:hover{color:var(--gold-light)}
+.notice__close{flex:0 0 auto;display:grid;place-items:center;width:44px;height:36px;margin:-4px 0;padding:0;border:0;background:transparent;color:inherit;cursor:pointer}
+.notice__close svg{width:16px;height:16px}
+.notice__close:focus-visible,a.notice__text:focus-visible{outline:2px solid var(--accent-gold);outline-offset:-2px}
+@media (max-width:599px){.notice__inner{padding-left:var(--gutter)}.notice__text{font-size:13px;text-align:left}}
+.faq{margin:0 0 44px;font-family:var(--font-sans)}
+.faq__title{margin:0 0 14px;font-size:20px;font-weight:500;letter-spacing:.08em;color:var(--accent-gold)}
+.faq__item{border-top:1px solid var(--line)}
+.faq__item:last-child{border-bottom:1px solid var(--line)}
+.faq__q{position:relative;display:block;min-height:44px;padding:12px 36px 12px 0;font-size:17px;line-height:1.55;cursor:pointer;list-style:none;overflow-wrap:anywhere}
+.faq__q::-webkit-details-marker{display:none}
+.faq__q::after{content:"+";position:absolute;right:6px;top:10px;font-size:22px;line-height:1.5;color:var(--accent-gold)}
+.faq__item[open] .faq__q::after{content:"−"}
+.faq__q:focus-visible{outline:2px solid var(--accent-gold);outline-offset:2px}
+.faq__a{margin:0;padding:0 36px 16px 0;font-size:16px;line-height:1.75;color:var(--text-muted);white-space:pre-line;overflow-wrap:anywhere}
+.footer__meta{overflow-wrap:anywhere}
+.footer__meta a{overflow-wrap:anywhere}
+.footer__copyright{overflow-wrap:anywhere}
+.faq{scroll-margin-top:90px}
+@media (max-width:767px){body:has(.notice) .hero__brand{top:128px}}

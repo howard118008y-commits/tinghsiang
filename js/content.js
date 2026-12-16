@@ -1,4 +1,4 @@
-/* 團長後台寫入的 content/site.json：頁尾社群連結、首頁「最新出陣」、供 works.js 取活動。讀不到就維持 HTML 原樣。
+/* 團長後台寫入的 content/site.json：頁尾社群連結／聯絡資訊、公告、常見問題、輪播換片、首頁「最新出陣」、供 works.js／stories.js 取活動與限時動態。讀不到就維持 HTML 原樣。
    site.json 的文字一律走 textContent／createElement，不拼 innerHTML；媒體路徑只收 content/media/ 開頭。 */
 (function () {
   'use strict';
@@ -39,7 +39,64 @@
       else if (httpsUrl(v)) social[k] = v;          // 非 https 視為沒有這個鍵
     });
     var events = (Array.isArray(d.events) ? d.events : []).map(cleanEvent).filter(Boolean);
-    return { social: social, events: events };
+    return {
+      social: social, events: events, contact: cleanContact(d.contact), notice: cleanNotice(d.notice), faq: cleanFaq(d.faq),
+      stories: cleanStories(d.stories), hero: cleanHero(d.hero)
+    };
+  }
+
+  /* ---- v2 欄位驗證：任何一塊不合格就當沒有（維持 HTML 寫死的樣子） ---- */
+  function cleanContact(c) {
+    if (!c || typeof c !== 'object') return null;
+    var out = { phones: null, email: '', address: '', name: '', taxId: '' };
+    if (Array.isArray(c.phones)) {
+      out.phones = c.phones.map(function (p) {
+        if (!p || typeof p !== 'object') return null;
+        var name = str(p.name, 10), num = typeof p.number === 'string' ? p.number.trim() : '', digits = num.replace(/\D/g, '');
+        return name && /^[\d\-\s+]+$/.test(num) && digits.length >= 8 && digits.length <= 15 ? { name: name, number: num } : null;
+      }).filter(Boolean).slice(0, 3);
+    }
+    var em = str(c.email, 80); if (/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(em)) out.email = em;
+    out.address = str(c.address, 60);
+    var r = c.registration && typeof c.registration === 'object' ? c.registration : {};
+    out.name = str(r.name, 40); out.taxId = /^\d{8}$/.test(r.taxId) ? r.taxId : '';
+    return out;
+  }
+  function cleanNotice(n) {
+    if (!n || typeof n !== 'object') return null;
+    var text = str(n.text, 80); if (!text) return null;
+    var link = typeof n.link === 'string' ? n.link.trim() : '';
+    if (!(httpsUrl(link) || /^#[a-z0-9-]+$/.test(link))) link = '';
+    var until = typeof n.until === 'string' && validDate(n.until) ? n.until : '';
+    return { text: text, link: link, until: until };
+  }
+  function cleanFaq(f) {
+    if (!Array.isArray(f)) return [];
+    return f.map(function (x) {
+      if (!x || typeof x !== 'object') return null;
+      var q = str(x.q, 60), a = str(x.a, 500);
+      return q && a ? { q: q, a: a } : null;
+    }).filter(Boolean).slice(0, 20);
+  }
+  function cleanStories(a) {
+    if (!Array.isArray(a)) return [];
+    return a.map(function (x) {
+      if (!x || typeof x !== 'object') return null;
+      var id = typeof x.id === 'string' && /^s\d{8}-[a-z0-9]{4}$/.test(x.id) ? x.id : '', date = typeof x.date === 'string' ? x.date : '';
+      var src = media(x.src), poster = media(x.poster);
+      if (!id || !validDate(date) || !src) return null;
+      var ig = typeof x.igUrl === 'string' && /^https:\/\/(www\.)?instagram\.com\/[^\s<>"']*$/i.test(x.igUrl) ? x.igUrl : '';
+      return { id: id, date: date, src: src, poster: poster, igUrl: ig };
+    }).filter(Boolean).slice(0, 30);
+  }
+  function cleanHero(h) {
+    var out = {};
+    if (!h || typeof h !== 'object') return out;
+    ['lion', 'dragon', 'drum'].forEach(function (k) {
+      var b = h[k] && typeof h[k] === 'object' ? h[k].base : '';
+      if (typeof b === 'string' && /^content\/media\/hero\/[\w\-]+$/.test(b)) out[k] = b;
+    });
+    return out;
   }
 
   /* ---- 頁尾社群連結 ---- */
@@ -94,6 +151,121 @@
     if (TH && TH.applyI18n) TH.applyI18n(ul);
   }
 
+  /* ---- 聯絡資訊：頁尾電話／Email／地址、版權列統編、privacy 內文電話 ---- */
+  var DEF_NAME = { zh: '翔鼎藝研坊', en: 'Ting Hsiang Art Studio' };
+  function curLang() { return document.body.getAttribute('data-page') === 'privacy' ? 'zh' : (TH && TH.getLang ? TH.getLang() : 'zh'); }
+  function telHref(n) { return 'tel:' + n.replace(/[^\d+]/g, ''); }
+  function applyContact(c) {
+    if (!c) return;
+    var list = c.phones;
+    if (list && TH && TH.setPhones) TH.setPhones(list);
+    $$('nav[data-i18n-attr="aria-label:footer.phone"]').forEach(function (nav) {
+      var ul = nav.querySelector('ul'); if (!ul) return;
+      if (list) {
+        while (ul.firstChild) ul.removeChild(ul.firstChild);
+        list.forEach(function (p, i) {
+          var li = el('li'), a = el('a'); a.href = telHref(p.number); a.setAttribute('data-phone', i); li.appendChild(a); ul.appendChild(li);
+        });
+      }
+      if (c.email) { var le = el('li', 'footer__meta'), ae = el('a', null, c.email); ae.href = 'mailto:' + c.email; le.appendChild(ae); ul.appendChild(le); }
+      if (c.address) { var la = el('li', 'footer__meta'); la.appendChild(el('span', null, c.address)); ul.appendChild(la); }
+      nav.hidden = !ul.firstChild;
+    });
+    if (list && TH && TH.setPhones) TH.setPhones(list);   // 新建的 a[data-phone] 立刻填字
+    // 版權列：有營業登記才改
+    if (c.name || c.taxId) {
+      var cp = document.querySelector('.footer__copyright[data-i18n="footer.copy"]');
+      if (cp) {
+        cp.removeAttribute('data-i18n');
+        var paint = function () {
+          var l = curLang(), name = c.name || DEF_NAME[l];
+          cp.textContent = TH.t(c.taxId ? 'footer.reg' : 'footer.regn', { year: new Date().getFullYear(), name: name, tax: c.taxId });
+        };
+        paint(); document.addEventListener('langchange', paint);
+      }
+    }
+    // privacy.html：內文電話與頁尾（只有中文）
+    var inline = document.querySelector('[data-phones-inline]'), foot = document.querySelector('[data-phones]');
+    if (list && inline) {
+      if (list.length) inline.textContent = list.map(function (p) { return p.number; }).join(' 或 ');
+      else { var sen = document.querySelector('[data-phones-sentence]'); if (sen) sen.textContent = '請透過頁尾的聯絡方式提出。'; }
+    }
+    if (list && foot) {
+      while (foot.firstChild) foot.removeChild(foot.firstChild);
+      list.forEach(function (p, i) {
+        if (i) foot.appendChild(document.createTextNode('、'));
+        var a = el('a', null, p.number + '（' + p.name + '）'); a.href = telHref(p.number); foot.appendChild(a);
+      });
+      var wrap = document.querySelector('[data-phones-wrap]'); if (wrap) wrap.hidden = !list.length;
+    }
+    var reg = document.querySelector('[data-reg]');
+    if (reg && (c.name || c.taxId)) reg.textContent = (c.name || DEF_NAME.zh) + (c.taxId ? '（統一編號 ' + c.taxId + '）' : '');
+    var pc = document.querySelector('.footer__copyright[data-phones-host]');
+    if (pc && (c.email || c.address)) {
+      var line = el('span', 'footer__copyright');
+      if (c.email) { var m = el('a', null, c.email); m.href = 'mailto:' + c.email; line.appendChild(m); }
+      if (c.email && c.address) line.appendChild(document.createTextNode('　|　'));
+      if (c.address) line.appendChild(document.createTextNode(c.address));
+      pc.parentNode.appendChild(line);
+    }
+  }
+
+  /* ---- 公告橫幅（index、works） ---- */
+  var NOTICE_KEY = 'thc-notice-closed';
+  function twToday() { return new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10); }   // 台灣日期
+  function applyNotice(n) {
+    var header = document.querySelector('header.header');
+    if (!n || !header || document.querySelector('.notice')) return;
+    if (n.until && twToday() > n.until) return;                 // until 當天還在，隔天起不顯示
+    try { if (sessionStorage.getItem(NOTICE_KEY) === n.text) return; } catch (e) { /* ignore */ }
+    var box = el('div', 'notice'); box.setAttribute('role', 'region'); box.setAttribute('data-i18n-attr', 'aria-label:notice.label');
+    var inner = el('div', 'notice__inner'), msg;
+    if (n.link) {
+      msg = el('a', 'notice__text', n.text); msg.href = n.link;
+      if (n.link.charAt(0) !== '#') { msg.target = '_blank'; msg.rel = 'noopener'; }
+    } else msg = el('p', 'notice__text', n.text);
+    var x = el('button', 'notice__close'); x.type = 'button'; x.setAttribute('data-i18n-attr', 'aria-label:notice.close');
+    x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+    x.addEventListener('click', function () {
+      try { sessionStorage.setItem(NOTICE_KEY, n.text); } catch (e) { /* ignore */ }
+      window.removeEventListener('resize', place); box.parentNode && box.parentNode.removeChild(box);
+    });
+    inner.appendChild(msg); inner.appendChild(x); box.appendChild(inner);
+    header.parentNode.insertBefore(box, header.nextSibling);
+    function place() { box.style.top = header.offsetHeight + 'px'; }   // 緊貼固定 header 下緣，浮在版面上、不推動內容
+    place(); window.addEventListener('resize', place);
+    if (TH && TH.applyI18n) TH.applyI18n(box);
+  }
+
+  /* ---- 常見問題（index #contact 表單前） ---- */
+  function applyFaq(items) {
+    var band = document.querySelector('#contact'), form = document.querySelector('#form-wrap');
+    if (!band || !form || !items.length || document.querySelector('#faq')) return;
+    var sec = el('div', 'faq'); sec.id = 'faq';
+    var h = el('h3', 'faq__title'); h.setAttribute('data-i18n', 'faq.title'); sec.appendChild(h);
+    items.forEach(function (it) {
+      var d = el('details', 'faq__item'), sm = el('summary', 'faq__q', it.q), a = el('div', 'faq__a', it.a);
+      d.appendChild(sm); d.appendChild(a); sec.appendChild(d);
+    });
+    band.insertBefore(sec, form);
+    if (TH && TH.applyI18n) TH.applyI18n(sec);
+  }
+
+  /* ---- 首頁輪播換片 ---- */
+  function applyHero(hero) {
+    var keys = ['lion', 'dragon', 'drum'], slides = $$('#hero-carousel .hero__slide[data-video]'), changed = false;
+    keys.forEach(function (k, i) {
+      var base = hero[k], sl = slides[i]; if (!base || !sl) return;
+      sl.setAttribute('data-video', base); sl.setAttribute('data-poster', base + '.jpg'); sl.setAttribute('data-poster-m', base + '-m.jpg');
+      sl.setAttribute('data-noav1', '1');                                       // 換上去的片沒有 av1 版本
+      var v = sl.querySelector('video'); if (v) { v.setAttribute('poster', base + '.jpg'); v.removeAttribute('data-mode'); }
+      var th = document.querySelector('#hero-carousel .hero__thumb[data-slide="' + i + '"] img'); if (th) th.src = base + '.jpg';
+      var cr = sl.querySelector('.hero__credit'); if (cr) cr.parentNode.removeChild(cr);   // 原片的影像授權標示不適用於新片
+      changed = true;
+    });
+    if (changed) document.dispatchEvent(new CustomEvent('herochange'));
+  }
+
   var ready = fetch('content/site.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error('site.json ' + r.status); return r.json(); })
     .then(clean)
@@ -102,5 +274,8 @@
   ready.then(function (site) {
     if (!site) return;
     try { applySocial(site.social); applyNews(site.events); } catch (e) { /* 維持現狀 */ }
+    // 每一塊各自 try，某一塊壞了不影響其他塊
+    [function () { applyHero(site.hero); }, function () { applyContact(site.contact); }, function () { applyNotice(site.notice); }, function () { applyFaq(site.faq); }]
+      .forEach(function (f) { try { f(); } catch (e) { /* 維持現狀 */ } });
   });
 })();

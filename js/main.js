@@ -51,6 +51,8 @@
       'footer.site': '網站', 'footer.phone': '洽詢電話', 'footer.social': '社群',
       'footer.xiaopi': '0981-142-292（小屁）', 'footer.agou': '0930-311-370（阿狗）',
       'footer.copy': '© {year} 翔鼎藝研坊 龍獅戰鼓團',
+      'footer.reg': '© {year} {name}（統一編號 {tax}） 龍獅戰鼓團', 'footer.regn': '© {year} {name} 龍獅戰鼓團',
+      'faq.title': '常見問題', 'notice.label': '網站公告', 'notice.close': '關閉公告',
       'eb.ig': '貳', 'stories.title': '<span class="nw">限時動態</span>', 'stories.label': '限時動態',
       'stories.lead': '取自翔鼎 Instagram 的貼文影片，點開全螢幕播放，每支都附原文連結。', 'stories.follow': '追蹤 @ting_hsiang',
       'stories.src': '在 Instagram 看原文', 'stories.open': '播放 {d} 的影片', 'stories.dialog': '限時動態播放器',
@@ -104,6 +106,8 @@
       'footer.site': 'Site', 'footer.phone': 'Call us', 'footer.social': 'Social',
       'footer.xiaopi': '0981-142-292 (Xiaopi)', 'footer.agou': '0930-311-370 (Agou)',
       'footer.copy': '© {year} Ting Hsiang Art Studio. Lion, Dragon & Drum Troupe',
+      'footer.reg': '© {year} {name} (Tax ID {tax}). Lion, Dragon & Drum Troupe', 'footer.regn': '© {year} {name}. Lion, Dragon & Drum Troupe',
+      'faq.title': 'FAQ', 'notice.label': 'Site notice', 'notice.close': 'Dismiss notice',
       'eb.ig': '貳', 'stories.title': '<span class="nw">Stories</span>', 'stories.label': 'Stories',
       'stories.lead': 'Videos from the Ting Hsiang Instagram posts. Open one to play it full screen; each links back to the original post.', 'stories.follow': 'Follow @ting_hsiang',
       'stories.src': 'View on Instagram', 'stories.open': 'Play the video from {d}', 'stories.dialog': 'Stories player',
@@ -145,12 +149,22 @@
     lang = l === 'en' ? 'en' : 'zh';
     try { localStorage.setItem('lang', lang); } catch (e) { /* ignore */ }
     document.documentElement.lang = lang === 'en' ? 'en' : 'zh-Hant';
-    applyI18n();
+    applyI18n(); refreshPhones();
     var cur = $('#lang-current'); if (cur) cur.textContent = lang === 'en' ? 'EN' : '繁中';
     var sel = $('#language-switcher'); if (sel) sel.value = lang;
     document.dispatchEvent(new CustomEvent('langchange', { detail: { lang: lang } }));
   }
-  window.TH = { t: t, getLang: function () { return lang; }, applyI18n: applyI18n, setLineId: function (id) { LINE_ID = id; } };
+  // 團長後台的聯絡電話（content.js 傳入）：a[data-phone="i"] 的文字跟語言走；沒有就維持寫死的兩支
+  var PHONES = null;
+  function phoneText(p) {
+    var l = document.body.getAttribute('data-page') === 'privacy' ? 'zh' : lang;   // 隱私權頁只有中文
+    return l === 'en' ? p.number + ' (' + p.name + ')' : p.number + '（' + p.name + '）';
+  }
+  function refreshPhones() {
+    if (PHONES) $$('a[data-phone]').forEach(function (a) { var p = PHONES[+a.getAttribute('data-phone')]; if (p) a.textContent = phoneText(p); });
+  }
+  window.TH = { t: t, getLang: function () { return lang; }, applyI18n: applyI18n, setLineId: function (id) { LINE_ID = id; },
+    setPhones: function (list) { PHONES = list; refreshPhones(); }, phoneText: phoneText };
 
   /* ---------------- header ---------------- */
   function initHeader() {
@@ -216,6 +230,8 @@
     var mobile = window.matchMedia('(max-width: 599px)');
     var cur = -1, timer = 0, paused = false, visible = true, /* Sir 12-12：進站一律自動播（含 iPhone「減少動態效果」），要停按暫停鈕 */ hover = false, leaveTimer = 0;
     var pauseBtn = $('.carousel__pause', root), thumbs = $$('[data-slide]', root);
+    // 首頁主視覺：等 content/site.json 讀完（最多 1.5 秒）再載影片，團長換片時才不會先下載原本的大檔；poster 照常先顯示
+    var hold = root.id === 'hero-carousel' && !!(window.THC && window.THC.ready);
 
     function setSources(slide) {
       var v = $('video', slide), m = mobile.matches, base = slide.getAttribute('data-video');
@@ -224,13 +240,13 @@
       v.poster = slide.getAttribute(m ? 'data-poster-m' : 'data-poster');
       while (v.firstChild) v.removeChild(v.firstChild);
       var sfx = m ? '-m' : '';
-      [['.av1.mp4', 'video/mp4; codecs="av01.0.08M.08"'], ['.mp4', 'video/mp4']].forEach(function (it) {
+      [['.av1.mp4', 'video/mp4; codecs="av01.0.08M.08"'], ['.mp4', 'video/mp4']].filter(function (it) { return !(slide.hasAttribute('data-noav1') && it[0] === '.av1.mp4'); }).forEach(function (it) {
         var s = document.createElement('source'); s.src = base + sfx + it[0]; s.type = it[1]; v.appendChild(s);
       });
       v.load();
     }
     function sync() {
-      if (!hasVideo) return;
+      if (!hasVideo || hold) return;
       slides.forEach(function (sl, i) {
         var v = $('video', sl); if (!v) return;
         if (i === cur && !paused && visible && !document.hidden) {
@@ -293,6 +309,11 @@
     if (mobile.addEventListener) mobile.addEventListener('change', function () { slides.forEach(function (sl) { var v = $('video', sl); if (v) v.removeAttribute('data-mode'); }); sync(); });
     if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', function () { if (reduceMotion.matches) setPaused(true); });
     document.addEventListener('langchange', function () { if (pauseBtn) pauseBtn.setAttribute('aria-label', t(paused ? 'hero.play' : 'hero.pause')); });
+    if (hold) {
+      var release = function () { if (!hold) return; hold = false; sync(); };
+      window.THC.ready.then(release, release); setTimeout(release, 1500);
+      document.addEventListener('herochange', sync);   // 逾時後才讀到換片設定：重新挑來源
+    }
     setPaused(paused); show(0);
   }
 
@@ -350,11 +371,16 @@
       failBox.setAttribute('role', 'alert'); failBox.tabIndex = -1;
       var msg = document.createElement('p'); msg.className = 'errorSummary__heading'; msg.setAttribute('data-i18n', key);
       var phones = document.createElement('ul'); phones.className = 'errorList';
-      [['0981142292', 'footer.xiaopi'], ['0930311370', 'footer.agou']].forEach(function (ph) {
+      if (PHONES) {
+        PHONES.forEach(function (p, i) {
+          var li = document.createElement('li'), a = document.createElement('a');
+          a.href = 'tel:' + p.number.replace(/[^\d+]/g, ''); a.setAttribute('data-phone', i); a.textContent = phoneText(p); li.appendChild(a); phones.appendChild(li);
+        });
+      } else [['0981142292', 'footer.xiaopi'], ['0930311370', 'footer.agou']].forEach(function (ph) {
         var li = document.createElement('li'), a = document.createElement('a');
         a.href = 'tel:' + ph[0]; a.setAttribute('data-i18n', ph[1]); li.appendChild(a); phones.appendChild(li);
       });
-      failBox.appendChild(msg); failBox.appendChild(phones);
+      failBox.appendChild(msg); if (phones.firstChild) failBox.appendChild(phones);
       form.insertBefore(failBox, form.firstChild);
       applyI18n(failBox);
       failBox.focus();
@@ -443,6 +469,7 @@
 
   /* ---------------- boot ---------------- */
   function boot() {
+    if (document.body.getAttribute('data-page') === 'privacy') return;   // 隱私權頁只借 TH（電話格式），不啟動版面腳本、不改語言
     setLang(lang);
     initHeader(); $$('.carousel').forEach(initCarousel); initHeroSound(); initForm(); initAdminEntry(); initMotion();
   }
