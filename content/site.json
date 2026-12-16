@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T07:39:28+08:00",
+  "updatedAt": "2026-12-17T07:39:31+08:00",
   "social": {
     "facebook": "https://www.facebook.com/profile.php?id=100063819531287",
     "instagram": "https://www.instagram.com/ting_hsiang/",
@@ -33,7 +33,12 @@
     "link": "#faq",
     "until": "2026-12-17"
   },
-  "faq": [],
+  "faq": [
+    {
+      "q": "【測試】這是測試題目",
+      "a": "幾分鐘後移除\n第二行"
+    }
+  ],
   "stories": [],
   "hero": {
     "lion": null,
