@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T19:19:51+08:00",
+  "updatedAt": "2026-12-16T19:21:26+08:00",
   "social": {
     "facebook": "https://www.facebook.com/profile.php?id=100063819531287",
     "instagram": "https://www.instagram.com/ting_hsiang/",
@@ -9,24 +9,5 @@
     "tiktok": "https://www.tiktok.com/@ting_hsiang",
     "threads": "https://www.threads.com/@ting_hsiang"
   },
-  "events": [
-    {
-      "id": "e20140101-8541",
-      "title": "驗收測試（即將刪除）",
-      "date": "2014-01-01",
-      "place": "測試",
-      "text": "Jarvis 線上實測，稍後刪除",
-      "types": [
-        "其他"
-      ],
-      "occasion": "其他",
-      "photos": [
-        "content/media/e20140101-8541/p1.jpg"
-      ],
-      "video": {
-        "src": "content/media/e20140101-8541/v1.mp4",
-        "poster": "content/media/e20140101-8541/v1.jpg"
-      }
-    }
-  ]
+  "events": []
 }
