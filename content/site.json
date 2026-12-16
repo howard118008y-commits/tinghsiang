@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T19:21:26+08:00",
+  "updatedAt": "2026-12-17T07:39:25+08:00",
   "social": {
     "facebook": "https://www.facebook.com/profile.php?id=100063819531287",
     "instagram": "https://www.instagram.com/ting_hsiang/",
@@ -9,5 +9,35 @@
     "tiktok": "https://www.tiktok.com/@ting_hsiang",
     "threads": "https://www.threads.com/@ting_hsiang"
   },
-  "events": []
+  "events": [],
+  "contact": {
+    "phones": [
+      {
+        "name": "阿狗",
+        "number": "0930-311-370"
+      },
+      {
+        "name": "小屁",
+        "number": "0981-142-292"
+      }
+    ],
+    "email": "",
+    "address": "",
+    "registration": {
+      "name": "",
+      "taxId": ""
+    }
+  },
+  "notice": {
+    "text": "",
+    "link": "",
+    "until": ""
+  },
+  "faq": [],
+  "stories": [],
+  "hero": {
+    "lion": null,
+    "dragon": null,
+    "drum": null
+  }
 }
