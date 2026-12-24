@@ -889,3 +889,11 @@ html[lang="en"] .line-card__btn{white-space:nowrap}
 .line-fab:hover{background:#2BD46F}
 .line-fab:focus-visible{outline:2px solid var(--light);outline-offset:3px}
 @media (min-width:1024px){.line-fab{right:28px;bottom:28px}}
+
+/* ---------- v30 品項名稱（12-24 師兄定稿）：「翔鼎・」小一級放在四字名稱上方；陣容磚名稱上方加演出種類 ---------- */
+.hero__card-pre{display:block;font-size:.42em;line-height:1.4;letter-spacing:.2em}
+html[lang="zh-Hant"] .hero__slide:not(.hero__slide--end) .hero__card-title{font-size:clamp(44px,4.8vw,72px);letter-spacing:.08em;white-space:nowrap}
+.tile__kind{display:block;font-size:.68em;line-height:1.5;letter-spacing:.08em;color:var(--gold-light)}
+.tile__label{text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.75)}
+.tile::after{background:linear-gradient(rgba(20,11,11,0) 50%,rgba(20,11,11,.72) 78%,rgba(20,11,11,.9))}
+@media (min-width:1024px){.intro__motto{display:block;white-space:nowrap}}
