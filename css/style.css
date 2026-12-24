@@ -889,3 +889,23 @@ html[lang="en"] .line-card__btn{white-space:nowrap}
 .line-fab:hover{background:#2BD46F}
 .line-fab:focus-visible{outline:2px solid var(--light);outline-offset:3px}
 @media (min-width:1024px){.line-fab{right:28px;bottom:28px}}
+
+/* ---------- v27 新表演名稱（12-24 師兄）：「翔鼎・○○○○」七字，字級配合欄寬維持一行；陣容磚放不下時在「・」後換行 ---------- */
+html[lang="zh-Hant"] .hero__card-title,html[lang="zh-Hant"] .hero__slide--end .hero__card-title{font-size:clamp(38px,11.6vw,50px);letter-spacing:.04em;white-space:nowrap}
+@media (min-width:768px){html[lang="zh-Hant"] .hero__card-title,html[lang="zh-Hant"] .hero__slide--end .hero__card-title{font-size:clamp(40px,4vw,54px)}}
+.tile__kind{display:block;margin-bottom:4px;font-family:"Noto Sans TC",system-ui,sans-serif;font-size:16px;font-weight:500;letter-spacing:.2em;color:var(--accent-gold)}
+html[lang="en"] .tile__kind{display:none}
+@media (min-width:1024px){.tile__label{letter-spacing:.08em}}
+.tile__label{align-items:flex-end}
+.tile__label::after{margin-bottom:.45em}
+/* 四大表演項目排一列；「各式陣頭」改成下方橫幅，入口保留 */
+.tiles__wide{grid-column:1/-1}
+.tiles__wide .tile{aspect-ratio:2/1}
+.tiles__wide .tile img{object-position:50% 30%}
+@media (min-width:1024px){.tiles__wide .tile{aspect-ratio:4/1}.tiles__wide .tile img{object-position:50% 24%}}
+.tile::after{background:linear-gradient(rgba(20,11,11,0) 45%,rgba(20,11,11,.8) 76%,rgba(20,11,11,.94))}
+@media (max-width:599px){html[lang="zh-Hant"] .tile__label{white-space:normal}}
+/* 品牌標語：比副標題小一級，維持一行 */
+.brand-tag{font-size:.72em}
+/* 名稱折成兩行的寬度：暗底往上延伸，類別小字才看得清楚 */
+@media (max-width:599px),(min-width:1024px) and (max-width:1339px){.tiles__row li:not(.tiles__wide) .tile::after{background:linear-gradient(rgba(20,11,11,0) 22%,rgba(20,11,11,.78) 58%,rgba(20,11,11,.94))}}
