@@ -39,7 +39,7 @@
       'form.name': '姓名', 'form.contact': '電話或 LINE ID', 'form.org': '單位名稱（公司或宮廟）', 'form.date': '活動日期', 'form.place': '活動地點', 'form.message': '需求說明',
       'form.optional': '（選填）', 'form.submit': '送出', 'form.problem': '請修正以下問題',
       'form.done': '已收到你的需求。我們會盡快依你留下的聯絡方式聯絡你，報價前會先確認日期、地點和陣容。',
-      'steps.label': '邀演流程', 'steps.1': '填寫下方表單', 'steps.2': '確認日期、地點、陣容', 'steps.3': '依場合與編制報價', 'steps.4': '出陣演出',
+      'steps.label': '邀演流程', 'steps.1': '加 LINE 或填表', 'steps.2': '確認日期、地點、陣容', 'steps.3': '依場合與編制報價', 'steps.4': '出陣演出',
       'form.consent': '我已閱讀並同意<a href="privacy.html" target="_blank" rel="noopener">隱私權政策</a>', 'err.consent': '請勾選同意隱私權政策', 'nav.privacy': '隱私權政策',
       'form.hp': '請勿填寫', 'form.sending': '送出中…', 'form.privacy': '您填寫的資料僅用於本次邀演聯繫與報價，結案後保存 12 個月即刪除。',
       'form.fail': '送出失敗，請直接來電：', 'form.busy': '送出太頻繁，請稍後再試或直接來電：',
@@ -47,6 +47,8 @@
       'news.video': '影片', 'works.video': '影片', 'works.open': '看活動', 'ev.close': '關閉', 'ev.prev': '上一張', 'ev.next': '下一張', 'ev.photos': '活動照片', 'ev.video': '活動影片',
       'news.title': '最新出陣', 'news.more': '看相簿', 'news.pre': '共', 'news.suf': '張照片', 'tag.other': '各式陣頭', 'corp.title': '商演',
       'band.title': '邀演洽詢',
+      'line.cta': 'LINE 洽詢', 'line.add': '加 LINE 好友', 'line.title': '加 LINE，直接問', 'line.qr': '翔鼎 LINE 官方帳號 QR code', 'footer.line': 'LINE 官方帳號',
+      'line.scan': '用手機掃 QR code，或在 LINE 搜尋這個 ID。', 'line.next': '<span class="nw">加入後點「邀演詢問」，</span><span class="nw">照格式填好傳回來。</span>', 'line.or': '或填寫表單', 'line.done': '流程或場地照片，可以加 LINE 傳來。',
       'foot.tag': '<span class="nw accent">醒獅、巨龍、戰鼓——</span><span class="nw">宮廟遶境、企業商演、</span><span class="nw">開幕慶典</span>', 'foot.cta': '邀演洽詢', 'footer.partners': '合作單位',
       'footer.site': '網站', 'footer.phone': '洽詢電話', 'footer.social': '社群',
       'footer.xiaopi': '0981-142-292（小屁）', 'footer.agou': '0930-311-370（阿狗）',
@@ -94,7 +96,7 @@
       'form.name': 'Name', 'form.contact': 'Phone or LINE ID', 'form.org': 'Organization (company or temple)', 'form.date': 'Event date', 'form.place': 'Venue', 'form.message': 'Message',
       'form.optional': ' (optional)', 'form.submit': 'Submit', 'form.problem': "There's a problem",
       'form.done': "Thank you. We have your request and will contact you soon using the contact details you left. Before quoting, we'll confirm the date, venue and lineup.",
-      'steps.label': 'How booking works', 'steps.1': 'Fill in the form', 'steps.2': 'We confirm date, venue, lineup', 'steps.3': 'Quote by occasion and lineup', 'steps.4': 'We perform',
+      'steps.label': 'How booking works', 'steps.1': 'Message us on LINE or fill in the form', 'steps.2': 'We confirm date, venue, lineup', 'steps.3': 'Quote by occasion and lineup', 'steps.4': 'We perform',
       'form.consent': 'I have read and agree to the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>', 'err.consent': 'Please agree to the Privacy Policy', 'nav.privacy': 'Privacy Policy',
       'form.hp': 'Do not fill this in', 'form.sending': 'Sending…', 'form.privacy': 'Your details are used only to contact you about this booking and quote, and are deleted 12 months after the case closes.',
       'form.fail': 'Sending failed. Please call us: ', 'form.busy': 'Too many requests. Please try again later or call us: ',
@@ -102,6 +104,8 @@
       'news.video': 'Video', 'works.video': 'Video', 'works.open': 'View event', 'ev.close': 'Close', 'ev.prev': 'Previous photo', 'ev.next': 'Next photo', 'ev.photos': 'Event photos', 'ev.video': 'Event video',
       'news.title': 'Latest Performances', 'news.more': 'View album', 'news.pre': ' ', 'news.suf': 'photos', 'tag.other': 'Folk Troupes', 'corp.title': 'Corporate Shows',
       'band.title': 'Book Us',
+      'line.cta': 'Chat on LINE', 'line.add': 'Add us on LINE', 'line.title': 'Ask us on LINE', 'line.qr': 'QR code for the Ting Hsiang LINE account', 'footer.line': 'LINE Official Account',
+      'line.scan': 'Scan the QR code with your phone, or search this ID in LINE.', 'line.next': 'Then tap 邀演詢問 (booking) in the menu and send back the details.', 'line.or': 'Or fill in the form', 'line.done': 'You can also send us the run of show or venue photos on LINE.',
       'foot.tag': '<span class="accent">Lion dance, dragon dance and drums</span> for temple parades, corporate shows and grand openings', 'foot.cta': 'Book a performance', 'footer.partners': 'Partners',
       'footer.site': 'Site', 'footer.phone': 'Call us', 'footer.social': 'Social',
       'footer.xiaopi': '0981-142-292 (Xiaopi)', 'footer.agou': '0930-311-370 (Agou)',
@@ -419,6 +423,21 @@
     });
   }
 
+  /* ---------------- LINE 入口：手機直接開 LINE；電腦留在 #contact 掃 QR code ---------------- */
+  function initLine() {
+    var add = $('a[data-social="line"]'), fab = $('.line-fab'); if (!add) return;
+    if (window.matchMedia('(hover: none) and (pointer: coarse)').matches) $$('a[data-line-cta]').forEach(function (a) {
+      a.href = add.href; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('data-social', 'line');   // content.js 換 LINE 網址時一起換
+    });
+    if (!fab || !('IntersectionObserver' in window)) return;
+    var seen = [];   // 畫面上已經有 LINE 按鈕或 QR code 時，浮動鈕收起來
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { seen = seen.filter(function (x) { return x !== e.target; }); if (e.isIntersecting) seen.push(e.target); });
+      fab.classList.toggle('is-off', seen.length > 0);
+    }, { rootMargin: '0px 0px -230px 0px' });
+    ['.hero__thumbs', '#line', '.footer'].forEach(function (q) { var n = $(q); if (n) io.observe(n); });
+  }
+
   /* ---------------- 後台入口：footer logo 1.5 秒內連點三下 ---------------- */
   function initAdminEntry() {
     var logo = $('.footer__logo'); if (!logo) return;
@@ -471,7 +490,7 @@
   function boot() {
     if (document.body.getAttribute('data-page') === 'privacy') return;   // 隱私權頁只借 TH（電話格式），不啟動版面腳本、不改語言
     setLang(lang);
-    initHeader(); $$('.carousel').forEach(initCarousel); initHeroSound(); initForm(); initAdminEntry(); initMotion();
+    initHeader(); $$('.carousel').forEach(initCarousel); initHeroSound(); initForm(); initLine(); initAdminEntry(); initMotion();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
