@@ -222,7 +222,7 @@
     $$('.header__logo').forEach(function (a) { a.addEventListener('click', function () { if (menuOpen()) closeMenu(false); }); });
   }
 
-  /* ---------------- carousel（橫向滑動：data-speed 為滑動 ms，data-delay＋data-speed 為自動換張週期；data-hover-pause 滑鼠停上暫停） ---------------- */
+  /* ---------------- carousel（橫向滑動：data-speed 為滑動 ms，data-delay＋data-speed 為自動換張週期，單張可用自己的 data-delay 覆寫；data-hover-pause 滑鼠停上暫停） ---------------- */
   function initCarousel(root) {
     var slides = $$('.carousel__slide', root), n = slides.length; if (!n) return;
     var DELAY = +root.getAttribute('data-delay') || 4000, FADE = +root.getAttribute('data-speed') || 1000;
@@ -258,7 +258,7 @@
     }
     function schedule() {
       clearTimeout(timer);
-      if (!paused && !hover && visible && !document.hidden) timer = setTimeout(function () { show(cur + 1, 1); }, DELAY + FADE);
+      if (!paused && !hover && visible && !document.hidden) timer = setTimeout(function () { show(cur + 1, 1); }, (+(slides[cur] && slides[cur].getAttribute('data-delay')) || DELAY) + FADE);
     }
     function show(i, dir) {
       i = (i % n + n) % n;
