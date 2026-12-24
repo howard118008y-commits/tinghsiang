@@ -897,3 +897,7 @@ html[lang="zh-Hant"] .hero__slide:not(.hero__slide--end) .hero__card-title{font-
 .tile__label{text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.75)}
 .tile::after{background:linear-gradient(rgba(20,11,11,0) 50%,rgba(20,11,11,.72) 78%,rgba(20,11,11,.9))}
 @media (min-width:1024px){.intro__motto{display:block;white-space:nowrap}}
+/* 12-24 全站檢查：窄手機標題不斷在詞中間；英文版篩選標籤與主選單放得下 */
+.statement__contact .statement__cta-title{word-break:normal}
+@media (min-width:1024px){html[lang="en"] .works__head .filter-item{grid-template-columns:4.6em minmax(0,1fr)}}
+@media (min-width:1024px) and (max-width:1199px){html[lang="en"] .header__nav ul{gap:16px}html[lang="en"] .header__nav a{font-size:14px;letter-spacing:.03em;white-space:nowrap}}

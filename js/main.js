@@ -27,7 +27,7 @@
       'hero.credit': '巨龍影像：2026 艋舺青山王祭，經剪輯',
       'slide.drum': '<span class="hero__card-pre">翔鼎・</span>震天鼓陣', 'slide.drum.n': '翔鼎・震天鼓陣', 'slide.drum.t': '震撼開場的戰鼓演出', 'slide.end': '翔鼎藝研坊', 'slide.end.t': '龍獅戰鼓團',
       'slider.label': '翔鼎出陣精選', 'cta2.title': '告訴我們你的活動',
-      'lineup.title': '龍獅戰鼓的<span class="accent">陣容</span>', 'lineup.drum': '<small class="tile__kind">戰鼓演出</small>震天鼓陣', 'lineup.lion': '<small class="tile__kind">醒獅演出</small>瑞獅獻藝', 'lineup.dragon': '<small class="tile__kind">巨龍陣演出</small>巨龍騰躍',
+      'lineup.title': '<span class="nw">龍獅戰鼓的<span class="accent">陣容</span></span>', 'lineup.drum': '<small class="tile__kind">戰鼓演出</small>震天鼓陣', 'lineup.lion': '<small class="tile__kind">醒獅演出</small>瑞獅獻藝', 'lineup.dragon': '<small class="tile__kind">巨龍陣演出</small>巨龍騰躍',
       'h1': '<span class="nw accent">翔鼎龍獅戰鼓</span><span class="intro__motto"><span class="nw">龍騰獅躍・</span><span class="nw">鼓動乾坤</span></span>',
       'statement.title': '<span class="nw">200 多本出陣相簿，</span><span class="nw">從 2014 年記到今天</span>',
       'statement.cta': '看歷年作品',
@@ -41,7 +41,7 @@
       'form.done': '已收到你的需求。我們會盡快依你留下的聯絡方式聯絡你，報價前會先確認日期、地點和陣容。',
       'steps.label': '邀演流程', 'steps.1': '加 LINE 或填表', 'steps.2': '確認日期、地點、陣容', 'steps.3': '依場合與編制報價', 'steps.4': '出陣演出',
       'form.consent': '我已閱讀並同意<a href="privacy.html" target="_blank" rel="noopener">隱私權政策</a>', 'err.consent': '請勾選同意隱私權政策', 'nav.privacy': '隱私權政策',
-      'form.hp': '請勿填寫', 'form.sending': '送出中…', 'form.privacy': '您填寫的資料僅用於本次邀演聯繫與報價，結案後保存 12 個月即刪除。',
+      'form.hp': '請勿填寫', 'form.sending': '送出中…', 'form.privacy': '<span class="nw">您填寫的資料</span><span class="nw">僅用於本次邀演</span><span class="nw">聯繫與報價，</span><span class="nw">結案後保存 12 個月</span><span class="nw">即刪除。</span>',
       'form.fail': '送出失敗，請直接來電：', 'form.busy': '送出太頻繁，請稍後再試或直接來電：',
       'err.required': '請填寫「{label}」', 'err.max': '「{label}」最多 {max} 個字',
       'news.video': '影片', 'works.video': '影片', 'works.open': '看活動', 'ev.close': '關閉', 'ev.prev': '上一張', 'ev.next': '下一張', 'ev.photos': '活動照片', 'ev.video': '活動影片',
@@ -56,7 +56,7 @@
       'footer.reg': '© {year} {name}（統一編號 {tax}） 龍獅戰鼓團', 'footer.regn': '© {year} {name} 龍獅戰鼓團',
       'faq.title': '常見問題', 'notice.label': '網站公告', 'notice.close': '關閉公告',
       'eb.ig': '參', 'stories.title': '<span class="nw">限時動態</span>', 'stories.label': '限時動態',
-      'stories.lead': '取自翔鼎 Instagram 的貼文影片，點開全螢幕播放，每支都附原文連結。', 'stories.follow': '追蹤 @ting_hsiang',
+      'stories.lead': '<span class="nw">取自翔鼎 Instagram 的</span><span class="nw">貼文影片，</span><span class="nw">點開全螢幕播放，</span><span class="nw">每支都附原文連結。</span>', 'stories.follow': '追蹤 @ting_hsiang',
       'stories.src': '在 Instagram 看原文', 'stories.open': '播放 {d} 的影片', 'stories.dialog': '限時動態播放器',
       'stories.close': '關閉', 'stories.prev': '上一支', 'stories.next': '下一支', 'stories.unmute': '開啟聲音', 'stories.mute': '關閉聲音',
       'stories.pos': '第 {n} 支，共 {m} 支', 'stories.rowPrev': '往左捲動', 'stories.rowNext': '往右捲動',
@@ -435,7 +435,7 @@
       es.forEach(function (e) { seen = seen.filter(function (x) { return x !== e.target; }); if (e.isIntersecting) seen.push(e.target); });
       fab.classList.toggle('is-off', seen.length > 0);
     }, { rootMargin: '0px 0px -230px 0px' });
-    ['.hero__thumbs', '#line', '.footer'].forEach(function (q) { var n = $(q); if (n) io.observe(n); });
+    ['.hero__thumbs', '#line', '#form-wrap', '.footer'].forEach(function (q) { var n = $(q); if (n) io.observe(n); });
   }
 
   /* ---------------- 後台入口：footer logo 1.5 秒內連點三下 ---------------- */
