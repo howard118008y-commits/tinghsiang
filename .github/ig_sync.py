@@ -2,6 +2,7 @@
 """IG 新影片貼文 → ig/（影片、封面、stories.json），由 GitHub Actions 每天跑。
 用法：IG_TOKEN=<粉專授權碼> IG_USER_ID=<IG 商業帳號 ID> python3 .github/ig_sync.py
 只用標準函式庫＋ffmpeg。已寫死在 index.html 的貼文（data-code）和已抓過的不重抓。
+只抓 SINCE（台灣日期）當天起發布的貼文，更早的舊影片不補抓；要補抓就把日期改早。
 IG_API_BASE 可改指本機假 API（測試用）。"""
 import datetime, json, os, re, subprocess, urllib.parse, urllib.request
 
@@ -11,6 +12,7 @@ FEED = os.path.join(OUT, 'stories.json')
 API = os.environ.get('IG_API_BASE', 'https://graph.facebook.com')
 FIELDS = 'id,media_type,media_url,permalink,shortcode,timestamp'
 TPE = datetime.timezone(datetime.timedelta(hours=8))
+SINCE = datetime.date(2026, 12, 24)
 # 短邊壓到 720、限位元率，控制 repo 成長
 SCALE = "scale='if(gt(iw,ih),-2,min(720,iw))':'if(gt(iw,ih),min(720,ih),-2)'"
 
@@ -46,10 +48,12 @@ def main():
         code = m.get('shortcode') or (m_code and m_code.group(1))
         if m.get('media_type') != 'VIDEO' or not code or code in have:
             continue
+        day = datetime.datetime.strptime(m['timestamp'], '%Y-%m-%dT%H:%M:%S%z').astimezone(TPE)
+        if day.date() < SINCE:
+            continue
         if not m.get('media_url'):  # 用了版權音樂的影片 API 不給檔案
             print('略過（API 沒給影片檔）:', code)
             continue
-        day = datetime.datetime.strptime(m['timestamp'], '%Y-%m-%dT%H:%M:%S%z').astimezone(TPE)
         base = f'{day:%Y%m%d}_{code}'
         raw = os.path.join(OUT, base + '.src')
         urllib.request.urlretrieve(m['media_url'], raw)
