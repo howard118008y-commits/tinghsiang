@@ -51,7 +51,7 @@ button:focus-visible{outline:2px solid #F8F3E9;outline-offset:2px}
 (function () {
   'use strict';
   // 檔案在 assets/video/line/<type>-<n>.mp4（封面同名 .jpg）。s=有現場聲；w=橫式；c=影像出處
-  var Q = '影像：2026 艋舺青山王祭，經剪輯調色';
+  var Q = '影像：2026 艋舺青山王祭，經剪輯';
   var SETS = [
     { type: 'lion', name: '醒獅', clips: [{}, {}, { s: 1, w: 1 }, { s: 1, w: 1 }] },
     { type: 'dragon', name: '巨龍', clips: [{ c: Q }, { c: Q }, {}] },
@@ -75,7 +75,7 @@ button:focus-visible{outline:2px solid #F8F3E9;outline-offset:2px}
   });
   function load(i) {   // 只載目前和前後各一支，省客人流量
     var x = list[i]; if (!x || x.on) return;
-    x.on = true; x.v.poster = x.base + '.jpg'; x.bg.style.backgroundImage = 'url(' + x.base + '.jpg)'; x.v.src = x.base + '.mp4';
+    x.on = true; x.v.poster = x.base + '.jpg?v=2'; x.bg.style.backgroundImage = 'url(' + x.base + '.jpg?v=2)'; x.v.src = x.base + '.mp4?v=2';   // 換片要把 v 加 1，手機才不會播到舊檔
   }
   function play() {
     var x = list[cur], v = x.v; v.muted = !(sound && x.s);
