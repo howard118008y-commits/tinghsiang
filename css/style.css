@@ -680,7 +680,6 @@ html[lang] .statement__album .statement__cta-title{color:var(--gold-light)}
 @media (min-width:600px){html[lang] .intro__title{font-size:clamp(26px,2.6vw,38px);line-height:1.45}}
 /* ---------- v20 第 8 輪：主體亮、文字區暗；輪播鈕全站金框圓鈕；限時動態加播放記號 ---------- */
 @media (min-width:600px){.hero__slide::before{background:radial-gradient(ellipse 40% 55% at 66% 56%,rgba(20,11,11,.55),rgba(20,11,11,0) 100%)}.hero__slide::after{background:linear-gradient(180deg,rgba(20,11,11,.6) 0,rgba(20,11,11,0) 22%),linear-gradient(0deg,rgba(20,11,11,.8) 0,rgba(20,11,11,0) 26%)}}
-.hero__slide video{filter:saturate(1.12) contrast(1.08) brightness(1.04)}
 @media (max-width:599px){.hero__slide::after{background:linear-gradient(180deg,rgba(20,11,11,.85) 0,rgba(20,11,11,.4) 96px,rgba(20,11,11,0) 42%),linear-gradient(0deg,var(--color-grey) 0,rgba(42,31,31,0) 38%)}}
 .hero .carousel__prev,.hero .carousel__next{width:44px;height:44px;padding:0;border:1px solid rgba(230,192,104,.55);border-radius:50%;background:rgba(20,11,11,.3);filter:none}
 .hero .carousel__prev svg,.hero .carousel__next svg{width:9px;height:18px}
