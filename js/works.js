@@ -4,7 +4,7 @@
   var TH = window.TH, t = TH.t;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var PAGE_SIZE = 12;
-  var TYPES = ['巨龍', '醒獅', '戰鼓', '其他'];
+  var TYPES = ['戰鼓', '醒獅', '巨龍', '其他'];   // 資料值（網址參數、後台共用）；顯示文字看 KEY／TYPE_OTHER
   var OCCASIONS = ['宮廟', '企業', '其他'];
   var KEY = { '巨龍': 'opt.dragon', '醒獅': 'opt.lion', '戰鼓': 'opt.drum', '其他': 'opt.other', '宮廟': 'opt.temple', '企業': 'opt.corp' };
   var FILTERS = ['type', 'occasion', 'year'];
@@ -17,6 +17,7 @@
     return name === 'type' ? TYPES : name === 'occasion' ? OCCASIONS : years.map(String);
   }
   function label(v) { return KEY[v] ? t(KEY[v]) : v; }
+  function typeLabel(v) { return v === '其他' ? t('opt.others') : label(v); }   // 類型的「其他」叫各式陣頭，場合的「其他」不變
   function readUrl() {
     var q = new URLSearchParams(location.search);
     FILTERS.forEach(function (n) { var v = q.get(n) || ''; state[n] = optionsOf(n).indexOf(v) > -1 ? v : ''; });
@@ -71,7 +72,7 @@
     FILTERS.forEach(function (n) {
       var sel = $('#filter-' + n);
       sel.innerHTML = '<option value="">' + esc(t('works.all')) + '</option>' +
-        optionsOf(n).map(function (v) { return '<option value="' + esc(v) + '">' + esc(label(v)) + '</option>'; }).join('');
+        optionsOf(n).map(function (v) { return '<option value="' + esc(v) + '">' + esc(n === 'type' ? typeLabel(v) : label(v)) + '</option>'; }).join('');
       sel.value = state[n];
     });
   }
@@ -84,7 +85,7 @@
   function card(a) {
     var cats = a.types.filter(function (v) { return v !== '其他'; });
     if (a.occasion !== '其他') cats.push(a.occasion);
-    var cat = (cats.length ? cats : ['其他']).map(label).join(' / ');
+    var cat = (cats.length ? cats.map(label) : [typeLabel('其他')]).join(' / ');
     var date = a.dateApprox ? String(a.year) : a.date.replace(/-/g, '.');
     var photos = t('works.photos', { n: a.count }) + (a.albums > 1 ? ' · ' + t('works.albums', { n: a.albums }) : '');
     // 卡片：圖 → 標題 → 日期／類別（靠右）→ 客戶 · 張數 → 長箭頭連結；排法與首頁「最新出陣」卡相同
@@ -102,7 +103,7 @@
   function eventMeta(ev) {
     var cats = ev.types.filter(function (v) { return v !== '其他'; });
     if (ev.occasion !== '其他') cats.push(ev.occasion);
-    return (cats.length ? cats : ['其他']).map(label).join(' / ');
+    return (cats.length ? cats.map(label) : [typeLabel('其他')]).join(' / ');
   }
   function eventCard(a) {
     var ev = a.ev, c = mk('a', 'post-item'), media = mk('div', 'post-item__media'), img = mk('img');

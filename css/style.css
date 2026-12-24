@@ -835,3 +835,27 @@ a.notice__text:hover{color:var(--gold-light)}
 .footer__copyright{overflow-wrap:anywhere}
 .faq{scroll-margin-top:90px}
 @media (max-width:767px){body:has(.notice) .hero__brand{top:128px}}
+
+/* ---------- v25 首頁順序（12-24 師兄）：簡介 → 介紹影片 → 邀演洽詢 → 出陣精選 → 最新出陣 → 限時動態 → 陣容 ---------- */
+/* 簡介變第一段：上緣讓出固定 header；下緣收緊，首屏就看得到影片 */
+.intro{padding:104px 0 36px}
+@media (min-width:1024px){.intro{padding:148px 0 56px}}
+body:has(.notice) .intro{padding-top:152px}
+@media (min-width:1024px){body:has(.notice) .intro{padding-top:176px}}
+/* 相簿雙磚不再壓 hero 下緣，hero 的暫停／音樂鈕與影像出處回原位 */
+.statement{padding:var(--sec-pad) 0 calc(var(--sec-pad) * .8)}
+@media (min-width:1200px){.statement__tiles{margin-top:0;box-shadow:none}.hero .carousel__pause,.hero .carousel__sound{bottom:36px}.hero__credit{top:calc(var(--hm) - 44px)}}
+/* 團名已在正上方的簡介，影片上不再疊一次（12-14 加這行疊字時 hero 是第一段） */
+.hero__brand{display:none}
+/* 英文標題字多，放寬欄位、降一級，首屏才留得住影片 */
+@media (min-width:1024px){html[lang="en"] .intro .container{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}html[lang="en"] .intro__title{font-size:clamp(30px,2.7vw,40px)}}
+/* 邀演區上接影片（近黑），陣容改成最後一段、下緣補撕紙邊接頁尾 */
+.band-wrap::before{background:var(--bg)}
+.tiles::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:30px;z-index:1;pointer-events:none;background:var(--bg);-webkit-mask:var(--edge) 540px 0/1200px 100% repeat-x;mask:var(--edge) 540px 0/1200px 100% repeat-x}
+/* 商演區（等資料，HTML 目前是 hidden） */
+.corp{padding:var(--sec-pad) 0 0;background:var(--bg)}
+/* 手機兩欄陣容磚：「各式陣頭」四字不斷行 */
+@media (max-width:599px){.tile__label{left:14px;right:12px;gap:6px}html[lang="zh-Hant"] .tile__label{letter-spacing:.04em;white-space:nowrap}.tile__label::after{width:26px}}
+@media (max-width:374px){html[lang="zh-Hant"] .tile__label{font-size:19px}}
+@media (max-width:599px){html[lang="en"] .tile__label{font-size:17px;letter-spacing:.04em}html[lang="en"] .tile__label::after{display:none}}
+@media (min-width:1024px) and (max-width:1279px){html[lang="en"] .tile__label{font-size:18px;letter-spacing:.06em}}
