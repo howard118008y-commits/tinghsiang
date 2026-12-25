@@ -901,3 +901,16 @@ html[lang="zh-Hant"] .hero__slide:not(.hero__slide--end) .hero__card-title{font-
 .statement__contact .statement__cta-title{word-break:normal}
 @media (min-width:1024px){html[lang="en"] .works__head .filter-item{grid-template-columns:4.6em minmax(0,1fr)}}
 @media (min-width:1024px) and (max-width:1199px){html[lang="en"] .header__nav ul{gap:16px}html[lang="en"] .header__nav a{font-size:14px;letter-spacing:.03em;white-space:nowrap}}
+/* ---------- 2026-12-25 手機首屏：團名標語縮小、疊在 hero 影片上方，不再用一整塊黑底把影片往下推；說明文字移到影片下面 ---------- */
+@media (max-width:767px){
+  .main:has(>.intro+.hero){position:relative;--hero-h:calc(max(300px,100svh - 400px) + 400px)}
+  .main>.intro:has(+.hero){position:absolute;z-index:5;top:0;left:0;right:0;padding:82px 0 0;background:transparent;pointer-events:none}
+  html[lang] .intro:has(+.hero) .intro__sur{margin:0 0 4px;font-size:26px;line-height:1.3;letter-spacing:.14em;text-shadow:0 1px 12px rgba(0,0,0,.7)}
+  html[lang] .intro:has(+.hero) .intro__title{font-size:17px;line-height:1.5;letter-spacing:.08em;text-shadow:0 1px 10px rgba(0,0,0,.85)}
+  html[lang="en"] .intro:has(+.hero) .intro__sur{font-size:24px;letter-spacing:.02em}
+  html[lang="en"] .intro:has(+.hero) .intro__title{font-size:15px;letter-spacing:.02em}
+  .intro:has(+.hero) .intro__motto{display:block}
+  .intro:has(+.hero) .intro__lead{position:absolute;top:calc(var(--hero-h) + 28px);left:var(--gutter);right:var(--gutter);margin:0;font-size:16px;line-height:1.75}
+  .intro+.hero{margin-bottom:164px}
+  .intro+.hero .hero__slide::after{background:linear-gradient(180deg,rgba(20,11,11,.82) 0,rgba(20,11,11,.5) 130px,rgba(20,11,11,.18) 200px,rgba(20,11,11,0) 250px),linear-gradient(0deg,var(--bg) 0,rgba(20,11,11,.88) 34%,rgba(20,11,11,.4) 52%,rgba(20,11,11,0) 66%)}
+}
