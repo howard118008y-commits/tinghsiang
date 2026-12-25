@@ -873,7 +873,8 @@ body:has(.notice) .intro{padding-top:152px}
 .band__or{margin:0 0 24px;font-family:var(--tf);font-size:22px;font-weight:700;letter-spacing:.06em;color:var(--accent-gold)}
 .form-containerV2:has(>form[hidden]) .band__or{display:none}
 .confirmationMessage__line{margin:18px 0 0;font-size:17px;line-height:1.8}
-.confirmationMessage__line a{display:block;width:fit-content;margin:6px auto 0;color:var(--gold-light);text-underline-offset:4px}
+.confirmationMessage__send{padding:0;border:0;background:none;font:inherit;text-decoration:underline;cursor:pointer}
+.confirmationMessage__line :is(a,button){display:block;width:fit-content;margin:6px auto 0;color:var(--gold-light);text-underline-offset:4px}
 html[lang="en"] .line-card__btn{font-size:18px;letter-spacing:.02em}
 /* 手機：按鈕在前（同一支手機掃不到自己的畫面），QR code 縮小給旁人掃 */
 @media (hover:none) and (pointer:coarse){.line-card__btn{display:inline-flex;margin-top:18px;padding:16px 84px 16px 38px;font-size:20px}.line-card__scan{display:none}}
@@ -945,3 +946,18 @@ html[lang="zh-Hant"] .hero__slide:not(.hero__slide--end) .hero__card-title{font-
   html[lang="en"] .hero__cta{white-space:nowrap}
   html[lang="en"] .hero__more .btn--line{font-size:16px;letter-spacing:.06em;white-space:nowrap}
 }
+/* ---------- 2026-12-25 收尾 logo 片：左上團名標語先淡出，不和大 logo 疊字；手機 logo 放在頁首和播放鈕之間 ---------- */
+.intro:has(+.hero) .container :is(.intro__sur,.intro__title){transition:opacity .4s .4s}
+.main:has(.hero__slide--end.is-active)>.intro .container :is(.intro__sur,.intro__title){opacity:0;transition:opacity .3s}
+@media (min-width:768px){
+  .intro:has(+.hero) .container .intro__lead{transition:opacity .4s .4s}
+  .main:has(.hero__slide--end.is-active)>.intro .container .intro__lead{opacity:0;transition:opacity .3s}
+}
+@media (max-width:767px){
+  .main:has(>.intro+.hero) .hero__end{box-sizing:border-box;padding:84px 0 48px}
+  .main:has(>.intro+.hero) .hero__end img{width:min(72vw,calc(var(--hm) - 136px))}
+  .hero__credit{top:auto;bottom:calc(100% - var(--hm) + 46px);max-width:calc(100% - 24px);padding:1px 6px;background:rgba(20,11,11,.6)} /* 往上一行，不壓到暫停和音樂鈕；墊底色才看得清楚 */
+}
+@media (max-width:429px){html[lang="en"] .hero__slide--end .hero__card-title{font-size:34px;letter-spacing:.06em}}
+@media (min-width:768px) and (max-width:1199px){.hero__credit{top:calc(var(--hm) - 44px)}}
+@media (min-width:1200px){html[lang="en"] .hero__slide:not(.hero__slide--end) .hero__card-title{font-size:44px;letter-spacing:.04em;white-space:nowrap}} /* DRAGON DANCE 換兩行會把按鈕推到影片出處上 */

@@ -48,7 +48,7 @@
       'news.title': '最新出陣', 'news.more': '看相簿', 'news.pre': '共', 'news.suf': '張照片', 'tag.other': '各式陣頭', 'corp.title': '商演',
       'band.title': '邀演洽詢',
       'line.cta': 'LINE 洽詢', 'line.add': '加 LINE 好友', 'line.title': '加 LINE，直接問', 'line.qr': '翔鼎 LINE 官方帳號 QR code', 'footer.line': 'LINE 官方帳號',
-      'line.scan': '用手機掃 QR code，或在 LINE 搜尋這個 ID。', 'line.next': '<span class="nw">加入後點「邀演詢問」，</span><span class="nw">照格式填好傳回來。</span>', 'line.or': '或填寫表單', 'line.done': '流程或場地照片，可以加 LINE 傳來。', 'line.sent': '<span class="nw">內容已經帶進 LINE，</span><span class="nw">按「傳送」團隊就會收到。</span><span class="nw">LINE 沒有打開的話，請按：</span>', 'line.send': '開 LINE 傳送',
+      'line.scan': '用手機掃 QR code，或在 LINE 搜尋這個 ID。', 'line.next': '<span class="nw">加入後點「邀演詢問」，</span><span class="nw">照格式填好傳回來。</span>', 'line.or': '或填寫表單', 'line.done': '流程或場地照片，可以加 LINE 傳來。', 'line.sent': '<span class="nw">想在 LINE 接著聊，</span><span class="nw">內容已經填好，按「傳送」就行。</span><span class="nw">LINE 沒有打開的話，請按：</span>', 'line.send': '開 LINE 傳送',
       'foot.tag': '<span class="nw accent">龍騰獅躍・鼓動乾坤</span><span class="nw">宮廟遶境、企業商演、</span><span class="nw">開幕慶典</span>', 'foot.cta': '邀演洽詢', 'footer.partners': '合作單位',
       'footer.site': '網站', 'footer.phone': '洽詢電話', 'footer.social': '社群',
       'footer.xiaopi': '0981-142-292（小屁）', 'footer.agou': '0930-311-370（阿狗）',
@@ -105,7 +105,7 @@
       'news.title': 'Latest Performances', 'news.more': 'View album', 'news.pre': ' ', 'news.suf': 'photos', 'tag.other': 'Folk Troupes', 'corp.title': 'Corporate Shows',
       'band.title': 'Book Us',
       'line.cta': 'Chat on LINE', 'line.add': 'Add us on LINE', 'line.title': 'Ask us on LINE', 'line.qr': 'QR code for the Ting Hsiang LINE account', 'footer.line': 'LINE Official Account',
-      'line.scan': 'Scan the QR code with your phone, or search this ID in LINE.', 'line.next': 'Then tap 邀演詢問 (booking) in the menu and send back the details.', 'line.or': 'Or fill in the form', 'line.done': 'You can also send us the run of show or venue photos on LINE.', 'line.sent': "Your details are already filled in on LINE. Tap Send to share them with the troupe. If LINE didn't open, tap:", 'line.send': 'Open LINE to send',
+      'line.scan': 'Scan the QR code with your phone, or search this ID in LINE.', 'line.next': 'Then tap 邀演詢問 (booking) in the menu and send back the details.', 'line.or': 'Or fill in the form', 'line.done': 'You can also send us the run of show or venue photos on LINE.', 'line.sent': "Want to keep chatting on LINE? Your details are already filled in, so just tap Send. If LINE didn't open, tap:", 'line.send': 'Open LINE to send',
       'foot.tag': '<span class="accent">Lion dance, dragon dance and drums</span> for temple parades, corporate shows and grand openings', 'foot.cta': 'Book a performance', 'footer.partners': 'Partners',
       'footer.site': 'Site', 'footer.phone': 'Call us', 'footer.social': 'Social',
       'footer.xiaopi': '0981-142-292 (Xiaopi)', 'footer.agou': '0930-311-370 (Agou)',
@@ -407,10 +407,15 @@
             if (v('Organization')) lines.push('單位名稱：' + v('Organization'));
             if (v('EventDate')) lines.push('活動日期：' + v('EventDate'));
             if (v('Place')) lines.push('活動地點：' + v('Place'));
-            lines.push('需求說明：' + v('Message'));
+            var msg = Array.from(v('Message'));   // 整條網址超過約 8,000 字元 LINE 會打不開（414），長的只帶前 500 字
+            lines.push('需求說明：' + (msg.length > 500 ? msg.slice(0, 500).join('') + '…（完整內容已由表單送出）' : v('Message')));
             var url = 'https://line.me/R/oaMessage/' + encodeURIComponent(LINE_ID) + '/?' + encodeURIComponent(lines.join('\n'));
-            var note = $('.confirmationMessage__line'), link = $('a', note);   // 瀏覽器擋掉自動開啟時，客人按這顆
-            $('span', note).removeAttribute('data-i18n'); $('span', note).setAttribute('data-i18n-html', 'line.sent'); link.setAttribute('data-i18n', 'line.send'); link.href = url;
+            // 瀏覽器擋掉自動開啟時，客人按這顆。不能用 <a href>：GA 會把外連網址整條記下來，裡面有姓名電話
+            var note = $('.confirmationMessage__line'), send = document.createElement('button');
+            send.type = 'button'; send.className = 'confirmationMessage__send'; send.setAttribute('data-i18n', 'line.send');
+            send.addEventListener('click', function () { window.open(url, '_blank'); });
+            note.replaceChild(send, $('a', note));
+            $('span', note).removeAttribute('data-i18n'); $('span', note).setAttribute('data-i18n-html', 'line.sent');
             applyI18n(note);
             window.open(url, '_blank');
           }
