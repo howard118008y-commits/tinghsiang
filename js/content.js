@@ -110,7 +110,7 @@
     });
     // line.me/R/ti/p/@xxx → 詢價表單送出後帶 LINE 訊息（oaMessage 要含 @）
     var m = social.line && /^https:\/\/line\.me\/R\/ti\/p\/(?:%40|@)([\w.\-]+)\/?$/i.exec(social.line);
-    if (m && TH && TH.setLineId) TH.setLineId('@' + m[1]);
+    if (social.line && TH && TH.setLineId) TH.setLineId(m ? '@' + m[1] : '');   // 短網址看不出 ID，就不帶入，免得傳到舊帳號
     // LINE 按鈕寫死在頁面；團長填了才換網址。換成別的帳號時，寫死的 QR code 和 ID 不適用，收起來
     if (social.line) $$('a[data-social="line"]').forEach(function (a) { a.setAttribute('href', social.line); });
     if (m && m[1] !== 'epr5484z') $$('[data-line-own]').forEach(function (n) { n.hidden = true; });
