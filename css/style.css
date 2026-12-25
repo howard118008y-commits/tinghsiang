@@ -961,3 +961,33 @@ html[lang="zh-Hant"] .hero__slide:not(.hero__slide--end) .hero__card-title{font-
 @media (max-width:429px){html[lang="en"] .hero__slide--end .hero__card-title{font-size:34px;letter-spacing:.06em}}
 @media (min-width:768px) and (max-width:1199px){.hero__credit{top:calc(var(--hm) - 44px)}}
 @media (min-width:1200px){html[lang="en"] .hero__slide:not(.hero__slide--end) .hero__card-title{font-size:44px;letter-spacing:.04em;white-space:nowrap}} /* DRAGON DANCE 換兩行會把按鈕推到影片出處上 */
+/* ---------- 2026-12-25 關於翔鼎：師兄給的主軸全文，左標題右內文（class 用 xd，.story 是限時動態播放器的） ---------- */
+.xd{scroll-margin-top:24px;padding:0 0 var(--sec-pad);background:var(--bg)}
+.xd__row{display:grid;gap:18px;padding:36px 0;border-top:1px solid var(--line)}
+html[lang] .xd__head{margin:0;font-family:var(--tf);font-size:24px;font-weight:600;line-height:1.5;letter-spacing:.08em;color:var(--accent-gold)}
+html[lang="en"] .xd__head{letter-spacing:.02em}
+.xd__body>*{margin:0}
+.xd__body>*+*{margin-top:18px}
+.xd__body p{font-size:17px;line-height:1.9;color:rgba(248,243,233,.86);text-wrap:pretty}
+.xd__row--lead p:first-child{color:var(--light)}
+.xd__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;padding:0;list-style:none}
+.xd__list li{padding:11px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.6;color:var(--light)}
+.xd__phones ul{display:flex;flex-wrap:wrap;gap:8px 32px;margin:0;padding:0;list-style:none}
+.xd__phones a{display:inline-block;padding:6px 0;font-size:18px;color:var(--light);text-decoration:none}
+.xd__phones a:hover{color:var(--accent-gold)}
+.xd__body .btn--gold{padding:14px 62px 14px 30px}
+.xd__spirit{padding:44px 0 0;border-top:1px solid var(--line)}
+.xd__spirit>*{margin:0}
+.xd__label{font-size:16px;font-weight:500;letter-spacing:.14em;color:var(--text-muted)}
+html[lang] .xd__motto{margin-top:16px;font-family:var(--tf);font-size:clamp(25px,2.7vw,38px);font-weight:600;line-height:1.6;letter-spacing:.08em;color:var(--accent-gold)}
+html[lang="en"] .xd__motto{letter-spacing:.02em}
+.xd__together{margin-top:14px;font-size:18px;line-height:1.8;color:var(--light)}
+@media (min-width:768px){
+  .xd__list{column-gap:40px}
+  .xd__body p,.xd__list li{font-size:18px}
+}
+@media (min-width:1024px){
+  .xd__row{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;padding:52px 0}
+  html[lang] .xd__head{font-size:28px}
+  .xd__body p{max-width:800px}
+}
