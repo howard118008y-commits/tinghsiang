@@ -85,7 +85,7 @@
       'line.scan': '用手機掃 QR code，或在 LINE 搜尋這個 ID。', 'line.next': '<span class="nw">加入後點「邀演詢問」，</span><span class="nw">照格式填好傳回來。</span>', 'line.or': '或填寫表單', 'line.done': '流程或場地照片，可以加 LINE 傳來。', 'line.sent': '<span class="nw">想在 LINE 接著聊，</span><span class="nw">內容已經填好，按「傳送」就行。</span><span class="nw">LINE 沒有打開的話，請按：</span>', 'line.send': '開 LINE 傳送',
       'foot.tag': '<span class="nw accent">龍騰獅躍・鼓動乾坤</span><span class="nw">宮廟遶境、企業商演、</span><span class="nw">開幕慶典</span>', 'foot.cta': '邀演洽詢', 'footer.partners': '合作單位',
       'footer.site': '網站', 'footer.phone': '洽詢電話', 'footer.social': '社群',
-      'footer.xiaopi': '0981-142-292（陳炫忖）', 'footer.agou': '0930-311-370（陳俊宇）',
+      'footer.xiaopi': '0981-142-292（陳炫忖・小屁）', 'footer.agou': '0930-311-370（陳俊宇・阿狗）',
       'footer.copy': '© {year} 翔鼎藝研坊 龍獅戰鼓團',
       'footer.reg': '© {year} {name}（統一編號 {tax}） 龍獅戰鼓團', 'footer.regn': '© {year} {name} 龍獅戰鼓團',
       'faq.title': '常見問題', 'notice.label': '網站公告', 'notice.close': '關閉公告',
@@ -101,7 +101,7 @@
       'works.more': '載入更多', 'works.view': '看相簿', 'works.count': '共 {n} 件作品',
       'opt.dragon': '巨龍陣', 'opt.lion': '醒獅', 'opt.drum': '戰鼓', 'opt.others': '各式陣頭', 'opt.other': '其他', 'opt.temple': '宮廟', 'opt.corp': '企業',
       'hero.works': '看作品', 'hero.thumbs': '選擇演出類型', 'totop': '回頂端',
-      'intro.lead': '專業演出・<wbr>活動統籌・<wbr>民俗藝術傳承。<wbr>創立於 2010 年，<wbr>致力於龍獅藝術、<wbr>戰鼓表演及<wbr>民俗藝陣的<wbr>推廣與傳承，<wbr>從活動規劃<wbr>到現場統籌<wbr>一站式服務。',
+      'intro.lead': '專業演出・<wbr>活動統籌・<wbr>民俗藝術傳承。<wbr>創立於 2010 年，<wbr>致力於龍獅藝術、<wbr>戰鼓表演及<wbr>民俗藝陣的<wbr>推廣與傳承，<wbr>從活動規劃<wbr>到現場統籌<wbr>一站式服務，<wbr>全台都能出陣。',
       'eb.albums': '相簿', 'eb.lineup': '伍', 'eb.news': '貳', 'eb.booking': '壹', 'eb.brand': '翔鼎'
     },
     en: {
@@ -176,7 +176,7 @@
       'line.scan': 'Scan the QR code with your phone, or search this ID in LINE.', 'line.next': 'Then tap 邀演詢問 (booking) in the menu and send back the details.', 'line.or': 'Or fill in the form', 'line.done': 'You can also send us the run of show or venue photos on LINE.', 'line.sent': "Want to keep chatting on LINE? Your details are already filled in, so just tap Send. If LINE didn't open, tap:", 'line.send': 'Open LINE to send',
       'foot.tag': '<span class="accent">Lion dance, dragon dance and drums</span> for temple parades, corporate shows and grand openings', 'foot.cta': 'Book a performance', 'footer.partners': 'Partners',
       'footer.site': 'Site', 'footer.phone': 'Call us', 'footer.social': 'Social',
-      'footer.xiaopi': '0981-142-292 (陳炫忖)', 'footer.agou': '0930-311-370 (陳俊宇)',
+      'footer.xiaopi': '0981-142-292 (陳炫忖・小屁)', 'footer.agou': '0930-311-370 (陳俊宇・阿狗)',
       'footer.copy': '© {year} Ting Hsiang Art Studio. Lion, Dragon & Drum Troupe',
       'footer.reg': '© {year} {name} (Tax ID {tax}). Lion, Dragon & Drum Troupe', 'footer.regn': '© {year} {name}. Lion, Dragon & Drum Troupe',
       'faq.title': 'FAQ', 'notice.label': 'Site notice', 'notice.close': 'Dismiss notice',
@@ -192,7 +192,7 @@
       'works.more': 'Load more', 'works.view': 'View album', 'works.count': '{n} albums',
       'opt.dragon': 'Giant Dragon', 'opt.lion': 'Lion Dance', 'opt.drum': 'War Drums', 'opt.others': 'Folk Troupes', 'opt.other': 'Other', 'opt.temple': 'Temple', 'opt.corp': 'Corporate',
       'hero.works': 'See the work', 'hero.thumbs': 'Choose a performance', 'totop': 'Back to top',
-      'intro.lead': 'Founded in 2010. We perform and pass on lion dance, dragon dance, war drums and folk troupes, and manage events from planning to show day.',
+      'intro.lead': 'Founded in 2010. We perform and pass on lion dance, dragon dance, war drums and folk troupes, and manage events across Taiwan from planning to show day.',
       'eb.albums': 'ALBUMS', 'eb.lineup': '伍', 'eb.news': '貳', 'eb.booking': '壹', 'eb.brand': '翔鼎'
     }
   };
